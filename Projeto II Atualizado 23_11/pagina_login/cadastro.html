@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastre-se - Revolta da Vacina</title>
+    <link rel="icon" type="image/png" href="../imagens/icon_ifpr.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase-config.js"></script>
+    <style>
+        body {
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="explosion-overlay" class="explosion-overlay">
+        <canvas id="explosion-canvas"></canvas>
+        <div id="explosion-text" class="explosion-text"></div>
+        <div id="flash-screen" class="flash-screen"></div>
+    </div>
+
+    <div class="login-bg-decor">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <main class="login-container">
+        <div class="login-card">
+            
+            <a href="login.html" class="btn-voltar">&larr; Voltar para o Login</a>
+
+            <div class="logo-header-container">
+                <img src="../imagens/header_login2.png" alt="Header Revolta da Vacina" class="img-header">
+            </div>
+
+            <div class="login-header">
+                <h2>Junte-se à Revolta</h2>
+                <p>Crie sua conta para registrar suas conquistas em 1904.</p>
+            </div>
+
+            <form id="cadastro-form" class="login-form">
+                <div id="error-message" class="error-banner" style="display: none;"></div>
+
+                <div class="input-group">
+                    <label for="nome">Nome de Usuário</label>
+                    <input type="text" id="nome" placeholder="Como deseja ser chamado?" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="Seu melhor e-mail..." required>
+                </div>
+
+                <div class="input-group">
+                    <label for="senha">Senha (mínimo 6 caracteres)</label>
+                    <input type="password" id="senha" placeholder="Crie uma senha segura..." minlength="6" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmar-senha">Confirmar Senha</label>
+                    <input type="password" id="confirmar-senha" placeholder="Repita a senha..." minlength="6" required>
+                </div>
+
+                <button type="submit" id="btn-submit" class="btn-submit">CRIAR CONTA</button>
+            </form>
+
+            <div class="login-footer">
+                <p>Já possui uma conta? <a href="login.html">Faça login</a></p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById('cadastro-form');
+        const overlay = document.getElementById('explosion-overlay');
+        const canvas = document.getElementById('explosion-canvas');
+        const ctx = canvas.getContext('2d');
+        const textElement = document.getElementById('explosion-text');
+        const flashScreen = document.getElementById('flash-screen');
+        const errorMsg = document.getElementById('error-message');
+        const btnSubmit = document.getElementById('btn-submit');
+
+        let particles = [];
+        let isExploding = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, isSmoke = false) {
+                this.x = x;
+                this.y = y;
+                this.isSmoke = isSmoke;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = isSmoke ? Math.random() * 4 + 1 : Math.random() * 15 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.radius = isSmoke ? Math.random() * 40 + 20 : Math.random() * 8 + 3;
+                this.alpha = 1;
+                this.decay = isSmoke ? Math.random() * 0.008 + 0.003 : Math.random() * 0.02 + 0.01;
+                
+                if (isSmoke) {
+                    const grey = Math.floor(Math.random() * 60 + 30);
+                    this.color = `rgba(${grey}, ${grey}, ${grey},`;
+                } else {
+                    const colors = ['#ff4500', '#ff8c00', '#ffd700', '#ffffff', '#2e8b23'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                }
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                if (this.isSmoke) {
+                    this.radius += 0.4;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                if (this.isSmoke) {
+                    ctx.fillStyle = this.color + this.alpha + ')';
+                } else {
+                    ctx.fillStyle = this.color;
+                }
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createExplosion() {
+            particles = [];
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle(centerX, centerY, false));
+            }
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle(centerX, centerY, true));
+            }
+        }
+
+        function animateExplosion() {
+            if (!isExploding) return;
+
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateExplosion);
+        }
+
+        function triggerSequence(userId, username, email) {
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('user_id', userId);
+            localStorage.setItem('user_name', username);
+            localStorage.setItem('user_email', email);
+            localStorage.setItem('user_title', 'Cidadão do Rio');
+            localStorage.setItem('user_coins', '100');
+            localStorage.setItem('user_avatar', '👤');
+
+            overlay.classList.add('active');
+            isExploding = true;
+            createExplosion();
+            animateExplosion();
+
+            setTimeout(() => {
+                textElement.innerText = "Conta criada com sucesso!";
+                textElement.classList.add('show');
+            }, 1200);
+
+            setTimeout(() => {
+                textElement.classList.remove('show');
+                setTimeout(() => {
+                    textElement.innerText = "Prepare-se para adentrar na revolta";
+                    textElement.classList.add('show');
+                }, 400);
+            }, 3200);
+
+            setTimeout(() => {
+                flashScreen.classList.add('active');
+            }, 5500);
+
+            setTimeout(() => {
+                window.location.href = "../pagina_projeto2.html";
+            }, 6500);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.style.display = 'none';
+
+            const username = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('senha').value;
+            const confirmPass = document.getElementById('confirmar-senha').value;
+
+            if (password !== confirmPass) {
+                errorMsg.innerText = "As senhas não coincidem!";
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "CRIANDO CONTA...";
+
+            try {
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: { display_name: username }
+                    }
+                });
+
+                if (error) {
+                    errorMsg.innerText = "Erro ao cadastrar: " + error.message;
+                    errorMsg.style.display = 'block';
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerText = "CRIAR CONTA";
+                    return;
+                }
+
+                if (data.user) {
+                    await supabaseClient.from('perfis').insert([{
+                        id: data.user.id,
+                        nome: username,
+                        email: email,
+                        moedas: 100,
+                        nivel: 1,
+                        avatar: '👤'
+                    }]);
+
+                    triggerSequence(data.user.id, username, email);
+                }
+            } catch (err) {
+                errorMsg.innerText = "Erro de conexão com o Supabase. Verifique o arquivo supabase-config.js.";
+                errorMsg.style.display = 'block';
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = "CRIAR CONTA";
+            }
+        });
+    </script>
+</body>
+</html>

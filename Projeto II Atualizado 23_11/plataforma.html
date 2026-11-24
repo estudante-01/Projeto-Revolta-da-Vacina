@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Plataforma Base44 | Revolta 1904 · Projeto Integrador II</title>
+    <meta name="description" content="Conheça a Base44, a plataforma usada no desenvolvimento do jogo Revolta 1904: o que é, quais recursos oferece, como participa do projeto, vantagens e pontos de atenção.">
+    <meta name="theme-color" content="#0b0e14">
+
+    <link rel="icon" type="image/png" href="imagens/icon_ifpr.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Base do site (variáveis, reset, header, botões, footer) + estilos exclusivos desta página -->
+    <link rel="stylesheet" href="pagina_projeto2.css">
+    <link rel="stylesheet" href="plataforma.css">
+
+    <script>document.documentElement.className += ' js';</script>
+</head>
+
+<body class="plataforma">
+
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- ===================== CENÁRIO 2D DE FUNDO (decorativo) ===================== -->
+<div class="mundo" id="mundo" aria-hidden="true">
+
+    <div class="estrelas e1"></div>
+    <div class="estrelas e2"></div>
+
+    <svg class="lua" viewBox="0 0 12 12" shape-rendering="crispEdges">
+        <g fill="#f3eee2">
+            <rect x="4" y="1" width="4" height="1"/><rect x="2" y="2" width="3" height="1"/><rect x="1" y="3" width="3" height="6"/>
+            <rect x="2" y="9" width="3" height="1"/><rect x="4" y="10" width="4" height="1"/><rect x="5" y="3" width="1" height="1"/>
+            <rect x="4" y="9" width="1" height="1"/>
+        </g>
+    </svg>
+
+    <svg class="nuvem n1" viewBox="0 0 24 8" shape-rendering="crispEdges"><g fill="#e8eef0"><rect x="4" y="3" width="16" height="4"/><rect x="7" y="1" width="6" height="2"/><rect x="2" y="5" width="20" height="2"/><rect x="14" y="2" width="4" height="1"/></g></svg>
+    <svg class="nuvem n2" viewBox="0 0 24 8" shape-rendering="crispEdges"><g fill="#e8eef0"><rect x="4" y="3" width="16" height="4"/><rect x="7" y="1" width="6" height="2"/><rect x="2" y="5" width="20" height="2"/><rect x="14" y="2" width="4" height="1"/></g></svg>
+    <svg class="nuvem n3" viewBox="0 0 24 8" shape-rendering="crispEdges"><g fill="#e8eef0"><rect x="4" y="3" width="16" height="4"/><rect x="7" y="1" width="6" height="2"/><rect x="2" y="5" width="20" height="2"/><rect x="14" y="2" width="4" height="1"/></g></svg>
+
+    <div class="colinas"></div>
+
+    <!-- lampiões (referência ao "Quebra-Lampiões") -->
+    <div class="lampiao" style="--x: 16%">
+        <span class="brilho"></span>
+        <svg viewBox="0 0 10 28" shape-rendering="crispEdges"><g fill="#2a2f38"><rect x="4" y="8" width="2" height="20"/><rect x="3" y="26" width="4" height="2"/><rect x="1" y="1" width="8" height="1"/><rect x="1" y="8" width="8" height="1"/></g><rect x="2" y="2" width="6" height="6" fill="#f6d77a"/></svg>
+    </div>
+    <div class="lampiao" style="--x: 74%">
+        <span class="brilho" style="animation-delay:-1.3s"></span>
+        <svg viewBox="0 0 10 28" shape-rendering="crispEdges"><g fill="#2a2f38"><rect x="4" y="8" width="2" height="20"/><rect x="3" y="26" width="4" height="2"/><rect x="1" y="1" width="8" height="1"/><rect x="1" y="8" width="8" height="1"/></g><rect x="2" y="2" width="6" height="6" fill="#f6d77a"/></svg>
+    </div>
+
+    <!-- arbustos -->
+    <svg class="arbusto" style="--x: 6%" viewBox="0 0 14 6" shape-rendering="crispEdges"><g fill="#3c7a3a"><rect x="1" y="3" width="12" height="3"/><rect x="3" y="1" width="8" height="2"/></g><g fill="#5fa055"><rect x="4" y="2" width="2" height="1"/><rect x="8" y="3" width="2" height="1"/></g></svg>
+    <svg class="arbusto" style="--x: 44%" viewBox="0 0 14 6" shape-rendering="crispEdges"><g fill="#3c7a3a"><rect x="1" y="3" width="12" height="3"/><rect x="3" y="1" width="8" height="2"/></g><g fill="#5fa055"><rect x="4" y="2" width="2" height="1"/><rect x="8" y="3" width="2" height="1"/></g><rect x="6" y="2" width="1" height="1" fill="#e58aa0"/></svg>
+    <svg class="arbusto" style="--x: 90%" viewBox="0 0 14 6" shape-rendering="crispEdges"><g fill="#3c7a3a"><rect x="1" y="3" width="12" height="3"/><rect x="3" y="1" width="8" height="2"/></g><g fill="#5fa055"><rect x="4" y="2" width="2" height="1"/><rect x="8" y="3" width="2" height="1"/></g></svg>
+
+    <!-- criaturinhas -->
+    <div class="criatura gato andaD" style="--dur: 52s; --delay: -14s; --x: 22%">
+        <svg viewBox="0 0 16 12" shape-rendering="crispEdges">
+            <g fill="#d99a5b"><rect x="3" y="5" width="8" height="4"/><rect x="10" y="3" width="5" height="4"/><rect x="10" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="1" y="4" width="2" height="1"/><rect x="1" y="2" width="1" height="3"/></g>
+            <g fill="#b87a3e"><rect x="4" y="5" width="2" height="1"/><rect x="7" y="5" width="2" height="1"/></g>
+            <rect x="13" y="4" width="1" height="1" fill="#1b1410"/><rect x="14" y="5" width="1" height="1" fill="#e58aa0"/>
+            <g class="f1" fill="#b87a3e"><rect x="3" y="9" width="1" height="2"/><rect x="5" y="9" width="1" height="2"/><rect x="8" y="9" width="1" height="2"/><rect x="10" y="9" width="1" height="2"/></g>
+            <g class="f2" fill="#b87a3e"><rect x="4" y="9" width="1" height="2"/><rect x="6" y="9" width="1" height="2"/><rect x="7" y="9" width="1" height="2"/><rect x="9" y="9" width="1" height="2"/></g>
+        </svg>
+    </div>
+
+    <div class="criatura gosma andaE" style="--dur: 74s; --delay: -40s; --x: 62%">
+        <svg viewBox="0 0 14 10" shape-rendering="crispEdges">
+            <g fill="#75a96e"><rect x="4" y="2" width="6" height="1"/><rect x="3" y="3" width="8" height="1"/><rect x="2" y="4" width="10" height="2"/><rect x="1" y="6" width="12" height="3"/></g>
+            <rect x="1" y="9" width="12" height="1" fill="#4f8a45"/>
+            <rect x="5" y="3" width="2" height="1" fill="#c9e8c4"/>
+            <rect x="4" y="6" width="1" height="2" fill="#0b1609"/><rect x="9" y="6" width="1" height="2" fill="#0b1609"/>
+        </svg>
+    </div>
+
+    <div class="criatura lesma andaD" style="--dur: 110s; --delay: -70s; --x: 38%">
+        <svg viewBox="0 0 14 10" shape-rendering="crispEdges">
+            <g fill="#e8d7b5"><rect x="1" y="7" width="11" height="2"/><rect x="10" y="5" width="3" height="3"/><rect x="10" y="3" width="1" height="2"/><rect x="12" y="3" width="1" height="2"/></g>
+            <g fill="#a8693a"><rect x="2" y="2" width="7" height="6"/><rect x="3" y="1" width="5" height="1"/></g>
+            <g fill="#7a4624"><rect x="4" y="3" width="3" height="3"/></g><rect x="5" y="4" width="1" height="1" fill="#a8693a"/>
+            <rect x="11" y="5" width="1" height="1" fill="#1b1410"/>
+        </svg>
+    </div>
+
+    <div class="criatura passaro andaE" style="--dur: 44s; --delay: -9s; --x: 80%">
+        <svg viewBox="0 0 12 10" shape-rendering="crispEdges">
+            <g fill="#8aa2b8"><rect x="2" y="3" width="7" height="4"/><rect x="8" y="1" width="3" height="3"/><rect x="0" y="3" width="2" height="2"/></g>
+            <rect x="4" y="4" width="3" height="2" fill="#6a8299"/>
+            <rect x="11" y="2" width="1" height="1" fill="#f2c14e"/><rect x="9" y="2" width="1" height="1" fill="#10161d"/>
+            <g fill="#f2c14e"><rect x="4" y="7" width="1" height="2"/><rect x="6" y="7" width="1" height="2"/></g>
+        </svg>
+    </div>
+
+    <div class="chao"></div>
+</div>
+
+
+<!-- ===================== CABEÇALHO ===================== -->
+<header class="main-header">
+    <div class="header-container">
+
+        <a href="pagina_projeto2.html" class="brand" aria-label="Revolta 1904, página inicial do projeto">
+            REVOLTA<span>1904</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Seções desta página">
+            <a href="#conhecendo">Conhecendo</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#no-projeto">No projeto</a>
+            <a href="#balanco">Vantagens e atenção</a>
+            <a href="#fontes">Fontes</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="btn-action" id="btn-fundo" aria-pressed="false" aria-label="Pausar animações do cenário de fundo" title="Pausar ou retomar as animações do cenário">
+                <span aria-hidden="true">⏸</span> <span class="txt-longo" id="btn-fundo-txt">Pausar fundo</span>
+            </button>
+            <a class="btn-action" href="pagina_projeto2.html#projeto">
+                <span aria-hidden="true">←</span> <span class="txt-longo">Voltar ao site</span><span class="txt-curto">Site</span>
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<nav class="plat-subnav" aria-label="Seções desta página">
+    <a href="#conhecendo">Conhecendo</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#no-projeto">No projeto</a>
+    <a href="#balanco">Vantagens e atenção</a>
+    <a href="#fontes">Fontes</a>
+</nav>
+
+
+<main id="conteudo" class="plat-main">
+
+    <!-- ===================== 1. APRESENTAÇÃO ===================== -->
+    <section id="inicio" class="plat-hero" aria-labelledby="titulo-hero">
+        <div class="container plat-hero-grid">
+
+            <div class="plat-hero-copy revelar">
+                <span class="eyebrow green">BASTIDORES DO JOGO · PLATAFORMA</span>
+
+                <h1 id="titulo-hero">
+                    Por trás do jogo, existe uma plataforma que
+                    <span>transforma ideias em experiências.</span>
+                </h1>
+
+                <p>
+                    A <strong>Base44</strong> é a plataforma que usamos atualmente no desenvolvimento do
+                    <em>Revolta 1904</em>. É dela que vem boa parte da estrutura que permite transformar a ideia
+                    de um jogo sobre a Revolta da Vacina em algo que qualquer pessoa pode abrir no navegador.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#conhecendo" class="btn-primary">
+                        Explorar a apresentação
+                        <span aria-hidden="true">↓</span>
+                    </a>
+                    <a href="pagina_projeto2.html#projeto" class="btn-secondary">
+                        Voltar ao projeto
+                    </a>
+                </div>
+            </div>
+
+            <div class="plat-painel revelar" role="img" aria-label="Ilustração: uma ideia vira um conjunto de funcionalidades (dados, login, lógica e publicação) e chega ao jogador como um jogo no navegador. Não é a interface real da Base44.">
+                <div class="painel-barra" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                    <span>ilustração · não é a interface real</span>
+                </div>
+                <div class="painel-corpo" aria-hidden="true">
+                    <div class="painel-ideia">
+                        <span class="painel-rotulo">Ideia</span>
+                        <p>Um jogo 2D para aprender a Revolta da Vacina<span class="cursor">|</span></p>
+                    </div>
+                    <div class="painel-seta">↓</div>
+                    <div class="painel-chips">
+                        <span>🗄️ Dados</span>
+                        <span>🔐 Login</span>
+                        <span>⚙️ Lógica</span>
+                        <span>🌐 Publicação</span>
+                    </div>
+                    <div class="painel-seta">↓</div>
+                    <div class="painel-jogo">
+                        <span class="painel-rotulo">Experiência</span>
+                        <p>🎮 Um jogo que roda no navegador</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-bottom plat-hero-bottom">
+            <span>NOSSA CAIXA DE FERRAMENTAS</span>
+            <span>↓ ROLE PARA CONHECER</span>
+        </div>
+    </section>
+
+
+    <!-- ===================== 2. CONHECENDO A BASE44 ===================== -->
+    <section id="conhecendo" class="section plat-sec" aria-labelledby="titulo-conhecendo">
+        <div class="container">
+
+            <div class="section-heading heading-light revelar">
+                <span class="eyebrow">CONHECENDO A BASE44</span>
+                <h2 id="titulo-conhecendo">Uma plataforma para criar e publicar aplicativos.</h2>
+                <p>
+                    Segundo a documentação oficial, a Base44 reúne a criação do aplicativo e um <strong>backend
+                    gerenciado</strong>: dados, login e hospedagem ficam no mesmo lugar, sem que a equipe precise
+                    administrar servidores.
+                </p>
+            </div>
+
+            <div class="plat-grid tres">
+
+                <article class="plat-card revelar">
+                    <span class="plat-ico" aria-hidden="true">💬</span>
+                    <h3>Da ideia ao aplicativo</h3>
+                    <p>Em vez de começar do zero, a pessoa descreve o que quer construir. Com ajuda de IA, o projeto ganha dados, código e publicação.</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-ico" aria-hidden="true">🧱</span>
+                    <h3>Estrutura já pronta</h3>
+                    <p>Banco de dados, login de usuários e funções no servidor já vêm no pacote, prontos para serem usados pelo aplicativo.</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-ico" aria-hidden="true">🚀</span>
+                    <h3>Publicação simples</h3>
+                    <p>O aplicativo pode ser colocado no ar com HTTPS automático. O código continua visível e editável, e a parte visual é feita com React.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================== 3. ESPECIFICAÇÕES E RECURSOS ===================== -->
+    <section id="recursos" class="section plat-sec" aria-labelledby="titulo-recursos">
+        <div class="container">
+
+            <div class="section-heading heading-light revelar">
+                <span class="eyebrow">ESPECIFICAÇÕES E RECURSOS</span>
+                <h2 id="titulo-recursos">O que a plataforma oferece.</h2>
+                <p>
+                    Resumo dos recursos descritos na documentação oficial. Cada cartão indica se o recurso é
+                    <strong>geral</strong> ou se a disponibilidade e os limites <strong>podem variar conforme o plano</strong>
+                    contratado. Esses detalhes mudam com o tempo: confirme em
+                    <a class="link-claro" href="https://base44.com" target="_blank" rel="noopener">base44.com</a>.
+                </p>
+            </div>
+
+            <div class="plat-grid quatro">
+
+                <article class="plat-card revelar">
+                    <span class="plat-tag geral">Recurso geral</span>
+                    <span class="plat-ico" aria-hidden="true">🤖</span>
+                    <h3>Criação com IA</h3>
+                    <p>Descrever o aplicativo em texto para que um agente de IA ajude a criar as entidades de dados, escrever o código e publicar.</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-tag geral">Recurso geral</span>
+                    <span class="plat-ico" aria-hidden="true">🧑‍💻</span>
+                    <h3>Código e edição</h3>
+                    <p>A aba <em>Code</em> permite ver e editar o código-fonte. Os aplicativos usam React com Vite, e há também CLI e modelos prontos (templates).</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-tag geral">Recurso geral</span>
+                    <span class="plat-ico" aria-hidden="true">🗄️</span>
+                    <h3>Dados</h3>
+                    <p>Banco NoSQL com esquemas em JSON, consultas e atualizações em tempo real. Inclui regras de segurança por linha e por campo.</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-tag geral">Recurso geral</span>
+                    <span class="plat-ico" aria-hidden="true">🔐</span>
+                    <h3>Login e sessões</h3>
+                    <p>Cadastro e login com e-mail e senha, login social (Google, Microsoft, Facebook e Apple) e gerenciamento automático de sessões.</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-tag plano">Pode variar por plano</span>
+                    <span class="plat-ico" aria-hidden="true">⚙️</span>
+                    <h3>Funções de backend</h3>
+                    <p>Lógica no servidor em TypeScript ou JavaScript (Deno), com acesso aos dados e endpoints HTTP para webhooks.</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-tag plano">Pode variar por plano</span>
+                    <span class="plat-ico" aria-hidden="true">🔌</span>
+                    <h3>Integrações</h3>
+                    <p>IA para texto e imagem, e-mail, armazenamento de arquivos, APIs via OpenAPI e conectores OAuth. O uso pode ter limites e custos.</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-tag plano">Parte varia por plano</span>
+                    <span class="plat-ico" aria-hidden="true">🌐</span>
+                    <h3>Publicação e hospedagem</h3>
+                    <p>Site estático com CDN e HTTPS automático. Aceita aplicações de página única (SPA), mas não renderização no servidor. Domínio próprio: confira o plano.</p>
+                </article>
+
+                <article class="plat-card revelar">
+                    <span class="plat-tag plano">Pode variar por plano</span>
+                    <span class="plat-ico" aria-hidden="true">🔄</span>
+                    <h3>Integração com GitHub</h3>
+                    <p>Sincronização nos dois sentidos entre o aplicativo na Base44 e um repositório no GitHub.</p>
+                </article>
+
+            </div>
+
+            <div class="plat-nosso revelar">
+                <h3>E para o nosso jogo?</h3>
+                <div class="plat-nosso-cols">
+                    <div>
+                        <h4><span aria-hidden="true">✅</span> Possibilidades</h4>
+                        <ul>
+                            <li>Publicar o jogo como aplicativo web, acessível pelo navegador.</li>
+                            <li>Guardar dados de jogadores e usar login, se o projeto precisar.</li>
+                            <li>Editar o código e versioná-lo, quando o plano permitir.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4><span aria-hidden="true">⚠️</span> Limitações a considerar</h4>
+                        <ul>
+                            <li>Sem renderização no servidor: não é problema para um jogo 2D no navegador, mas vale saber.</li>
+                            <li>A documentação consultada não detalha limites numéricos. Confirme cotas e créditos do plano antes de crescer.</li>
+                            <li>A versão para celulares é uma etapa futura do nosso projeto.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ===================== 4. COMO PARTICIPA DO PROJETO ===================== -->
+    <section id="no-projeto" class="section plat-sec" aria-labelledby="titulo-projeto">
+        <div class="container">
+
+            <div class="section-heading heading-light revelar">
+                <span class="eyebrow">NO NOSSO PROJETO</span>
+                <h2 id="titulo-projeto">Como uma ideia vira uma experiência.</h2>
+                <p>O caminho que percorremos, em quatro passos, do primeiro rascunho até o jogador.</p>
+            </div>
+
+            <ol class="plat-passos">
+
+                <li class="plat-passo revelar">
+                    <span class="passo-num" aria-hidden="true">1</span>
+                    <span class="plat-ico" aria-hidden="true">💡</span>
+                    <h3>Ideia</h3>
+                    <p>Uma história sobre a Revolta da Vacina que o jogador possa viver, com escolhas e consequências.</p>
+                </li>
+
+                <li class="plat-passo revelar">
+                    <span class="passo-num" aria-hidden="true">2</span>
+                    <span class="plat-ico" aria-hidden="true">🛠️</span>
+                    <h3>Desenvolvimento</h3>
+                    <p>A equipe constrói o projeto usando a Base44 como plataforma de criação.</p>
+                </li>
+
+                <li class="plat-passo revelar">
+                    <span class="passo-num" aria-hidden="true">3</span>
+                    <span class="plat-ico" aria-hidden="true">🧩</span>
+                    <h3>Funcionalidades</h3>
+                    <p>Telas, perfil do jogador e recompensas são organizados como partes da experiência.</p>
+                </li>
+
+                <li class="plat-passo revelar">
+                    <span class="passo-num" aria-hidden="true">4</span>
+                    <span class="plat-ico" aria-hidden="true">🎮</span>
+                    <h3>Experiência do jogador</h3>
+                    <p>O jogador acessa pelo navegador, faz escolhas e acompanha as consequências.</p>
+                </li>
+
+            </ol>
+
+            <aside class="plat-aviso revelar">
+                <strong>Uma nota de transparência.</strong>
+                Esta página descreve o papel da plataforma em termos gerais. Não afirmamos aqui qual função específica
+                do jogo é executada pela Base44 e qual é feita por outras partes do projeto: apresentamos apenas
+                o que a documentação oficial confirma sobre a plataforma e o que a equipe informou sobre o seu uso.
+            </aside>
+
+        </div>
+    </section>
+
+
+    <!-- ===================== 5. VANTAGENS E PONTOS DE ATENÇÃO ===================== -->
+    <section id="balanco" class="section plat-sec" aria-labelledby="titulo-balanco">
+        <div class="container">
+
+            <div class="section-heading heading-light revelar">
+                <span class="eyebrow">VANTAGENS E PONTOS DE ATENÇÃO</span>
+                <h2 id="titulo-balanco">Nem tudo são flores no mundo dos blocos.</h2>
+                <p>Uma visão equilibrada: o que ajudou o projeto e o que exige cuidado.</p>
+            </div>
+
+            <div class="plat-balanco">
+
+                <div class="plat-lado bom revelar">
+                    <h3><span aria-hidden="true">🌱</span> Vantagens</h3>
+                    <ul>
+                        <li><strong>Menos infraestrutura.</strong> Dados, login e hospedagem já vêm juntos.</li>
+                        <li><strong>Criação assistida por IA.</strong> Pode acelerar protótipos e primeiras versões.</li>
+                        <li><strong>Código acessível.</strong> É possível ver, editar e sincronizar com o GitHub.</li>
+                        <li><strong>Publicação incluída.</strong> HTTPS automático e hospedagem na própria plataforma.</li>
+                    </ul>
+                </div>
+
+                <div class="plat-lado atencao revelar">
+                    <h3><span aria-hidden="true">🔎</span> Pontos de atenção</h3>
+                    <ul>
+                        <li><strong>Dependência da plataforma.</strong> Recursos, limites e preços podem mudar.</li>
+                        <li><strong>Planos.</strong> Créditos e alguns recursos variam conforme o plano contratado.</li>
+                        <li><strong>Código gerado por IA.</strong> Precisa ser revisado e testado pela equipe.</li>
+                        <li><strong>Sem renderização no servidor.</strong> O foco é em aplicações de página única.</li>
+                        <li><strong>Serviços de terceiros.</strong> Integrações externas podem ter custos e regras próprias.</li>
+                        <li><strong>Dados dos jogadores.</strong> Exigem cuidado com privacidade e permissões.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================== FONTES ===================== -->
+    <section id="fontes" class="section plat-sec plat-fontes" aria-labelledby="titulo-fontes">
+        <div class="container">
+
+            <div class="section-heading heading-light revelar">
+                <span class="eyebrow">FONTES</span>
+                <h2 id="titulo-fontes">De onde vêm as informações.</h2>
+                <p>Consultadas em 26/10/2026. Preços, créditos e limites de cada plano não são apresentados aqui porque mudam com frequência: use sempre a página oficial.</p>
+            </div>
+
+            <ul class="plat-fontes-lista revelar">
+                <li><a href="https://base44.com" target="_blank" rel="noopener">Site oficial da Base44 <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://docs.base44.com/developers/home" target="_blank" rel="noopener">Documentação oficial: visão geral para desenvolvedores <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://docs.base44.com/developers/backend/overview/backend-service-basics" target="_blank" rel="noopener">Documentação oficial: fundamentos do backend <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://base44.com/blog/base44-backend-platform" target="_blank" rel="noopener">Blog oficial: a plataforma de backend da Base44 <span aria-hidden="true">↗</span></a></li>
+            </ul>
+
+        </div>
+    </section>
+
+
+    <!-- ===================== 6. ENCERRAMENTO ===================== -->
+    <section class="section plat-cta" aria-labelledby="titulo-cta">
+        <div class="container revelar">
+
+            <span class="eyebrow green">ENCERRAMENTO</span>
+
+            <h2 id="titulo-cta">
+                A tecnologia é o meio.
+                <br>
+                <span>A história é o que importa.</span>
+            </h2>
+
+            <p>
+                A Base44 nos ajuda a transformar uma ideia em algo que pode ser jogado. O que dá sentido ao projeto,
+                porém, é a vontade de ensinar história de um jeito diferente, e essa parte nenhuma plataforma faz por nós.
+            </p>
+
+            <div class="plat-cta-botoes">
+                <a href="pagina_projeto2.html#projeto" class="btn-primary">
+                    <span aria-hidden="true">←</span> Voltar à página inicial
+                </a>
+                <a href="https://base44.com" class="btn-secondary" target="_blank" rel="noopener">
+                    Site oficial da Base44 <span aria-hidden="true">↗</span><span class="visually-hidden"> (abre em nova aba)</span>
+                </a>
+                <a href="#inicio" class="btn-secondary">
+                    Voltar ao início da apresentação <span aria-hidden="true">↑</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<a href="#inicio" class="plat-topo" id="btn-topo" aria-label="Voltar ao início da apresentação">↑</a>
+
+<footer class="plat-footer">
+    <div class="container">
+        <span>Projeto Integrador II - Revolta da Vacina</span>
+        <strong>IFPR</strong>
+    </div>
+</footer>
+
+<script src="plataforma.js"></script>
+</body>
+</html>

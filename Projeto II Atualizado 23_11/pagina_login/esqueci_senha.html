@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha - Revolta da Vacina</title>
+    <link rel="icon" type="image/png" href="../imagens/icon_ifpr.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase-config.js"></script>
+    <style>
+        body {
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-bg-decor">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <main class="login-container">
+        <div class="login-card">
+            
+            <a href="login.html" class="btn-voltar">&larr; Voltar para o Login</a>
+
+            <div class="logo-header-container">
+                <img src="../imagens/header_login2.png" alt="Header Revolta da Vacina" class="img-header">
+            </div>
+
+            <div class="login-header">
+                <h2>Recuperar Senha</h2>
+                <p>Esqueceu suas credenciais? Digite seu e-mail abaixo para receber as instruções de redefinição.</p>
+            </div>
+
+            <form id="recovery-form" class="login-form">
+                <div class="input-group">
+                    <label for="email-recuperacao">E-mail Cadastrado</label>
+                    <input type="email" id="email-recuperacao" placeholder="Digite seu e-mail..." required>
+                </div>
+
+                <button type="submit" id="btn-submit" class="btn-submit">ENVIAR INSTRUÇÕES</button>
+            </form>
+
+            <div id="mensagem-sucesso" style="display: none; margin-top: 20px; text-align: center; color: var(--dourado); font-size: 0.9rem; font-weight: 600; line-height: 1.4;">
+                <p id="texto-email-enviado">✓ Instruções enviadas! Verifique sua caixa de entrada para redefinir sua senha.</p>
+
+                <form id="token-form" class="login-form" style="margin-top: 20px; text-align: left;">
+                    <div class="input-group">
+                        <label for="token-recuperacao">Código / Token de Confirmação</label>
+                        <input type="text" id="token-recuperacao" placeholder="Digite o token..." required>
+                    </div>
+
+                    <p id="erro-token" style="display: none; color: #ff4d4d; font-size: 0.85rem; margin-bottom: 10px; text-align: center;"></p>
+
+                    <button type="submit" id="btn-validar-token" class="btn-submit">VALIDAR TOKEN</button>
+                </form>
+            </div>
+
+            <form id="reset-password-form" class="login-form" style="display: none; margin-top: 20px; text-align: left;">
+                <div class="input-group">
+                    <label for="nova-senha">Nova Senha</label>
+                    <input type="password" id="nova-senha" placeholder="Digite a nova senha..." required minlength="6">
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmar-senha">Confirmar Nova Senha</label>
+                    <input type="password" id="confirmar-senha" placeholder="Confirme a nova senha..." required minlength="6">
+                </div>
+
+                <p id="erro-senha" style="display: none; color: #ff4d4d; font-size: 0.85rem; margin-bottom: 10px; text-align: center;"></p>
+
+                <button type="submit" id="btn-salvar-senha" class="btn-submit">REDEFINIR SENHA</button>
+            </form>
+
+            <div id="mensagem-senha-redefinida" style="display: none; margin-top: 20px; text-align: center; color: var(--dourado); font-size: 0.9rem; font-weight: 600; line-height: 1.4;">
+                <p>✓ Senha redefinida com sucesso! Você já pode fazer login com a nova senha.</p>
+            </div>
+
+            <div class="login-footer">
+                <p>Lembrou a senha? <a href="login.html">Voltar ao Login</a></p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const recoveryForm = document.getElementById('recovery-form');
+        const mensagemSucesso = document.getElementById('mensagem-sucesso');
+        const btnSubmit = document.getElementById('btn-submit');
+        const textoEmailEnviado = document.getElementById('texto-email-enviado');
+        const tokenForm = document.getElementById('token-form');
+        const erroToken = document.getElementById('erro-token');
+        const btnValidarToken = document.getElementById('btn-validar-token');
+        const resetPasswordForm = document.getElementById('reset-password-form');
+        const erroSenha = document.getElementById('erro-senha');
+        const btnSalvarSenha = document.getElementById('btn-salvar-senha');
+        const mensagemSenhaRedefinida = document.getElementById('mensagem-senha-redefinida');
+        let emailAtual = '';
+        let tokenValidado = '';
+
+        recoveryForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email-recuperacao').value.trim();
+            emailAtual = email;
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "ENVIANDO...";
+
+            const { data: perfil } = await supabaseClient
+                .from('perfis')
+                .select('id')
+                .eq('email', email)
+                .maybeSingle();
+
+            const tokenGerado = Math.random().toString(36).substring(2, 12).toUpperCase();
+
+            await supabaseClient.from('recuperacao_senha').insert([{
+                usuario_id: perfil ? perfil.id : null,
+                email_solicitado: email,
+                token: tokenGerado,
+                usado: false
+            }]);
+
+            await supabaseClient.auth.resetPasswordForEmail(email);
+
+            textoEmailEnviado.innerText = `✓ As instruções foram enviadas para ${email}! Caso já tenha visualizado o token, digite-o abaixo:`;
+            recoveryForm.style.display = 'none';
+            mensagemSucesso.style.display = 'block';
+        });
+
+        tokenForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const tokenDigitado = document.getElementById('token-recuperacao').value.trim().toUpperCase();
+
+            erroToken.style.display = 'none';
+            btnValidarToken.disabled = true;
+            btnValidarToken.innerText = "VERIFICANDO...";
+
+            const { data: registro, error } = await supabaseClient
+                .from('recuperacao_senha')
+                .select('*')
+                .eq('email_solicitado', emailAtual)
+                .eq('token', tokenDigitado)
+                .eq('usado', false)
+                .maybeSingle();
+
+            if (error || !registro) {
+                erroToken.innerText = "Token inválido ou já utilizado.";
+                erroToken.style.display = 'block';
+                btnValidarToken.disabled = false;
+                btnValidarToken.innerText = "VALIDAR TOKEN";
+                return;
+            }
+
+            tokenValidado = tokenDigitado;
+            mensagemSucesso.style.display = 'none';
+            resetPasswordForm.style.display = 'block';
+        });
+
+        resetPasswordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const novaSenha = document.getElementById('nova-senha').value;
+            const confirmarSenha = document.getElementById('confirmar-senha').value;
+
+            erroSenha.style.display = 'none';
+
+            if (novaSenha !== confirmarSenha) {
+                erroSenha.innerText = "As senhas não coincidem.";
+                erroSenha.style.display = 'block';
+                return;
+            }
+
+            btnSalvarSenha.disabled = true;
+            btnSalvarSenha.innerText = "SALVANDO...";
+
+            const { error } = await supabaseClient.rpc('redefinir_senha_com_token', {
+                p_email: emailAtual,
+                p_token: tokenValidado,
+                p_nova_senha: novaSenha
+            });
+
+            if (error) {
+                erroSenha.innerText = "Erro ao atualizar senha: " + error.message;
+                erroSenha.style.display = 'block';
+                btnSalvarSenha.disabled = false;
+                btnSalvarSenha.innerText = "REDEFINIR SENHA";
+                return;
+            }
+
+            resetPasswordForm.style.display = 'none';
+            mensagemSenhaRedefinida.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

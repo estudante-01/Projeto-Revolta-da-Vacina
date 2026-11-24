@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>O Livro da Revolta da Vacina | Arquivo Histórico · Revolta 1904</title>
+    <meta name="description" content="Livro digital interativo sobre a Revolta da Vacina (Rio de Janeiro, 1904): reformas urbanas, epidemias, vacinação obrigatória, a revolta de novembro e suas consequências. Projeto Integrador II · IFPR.">
+    <meta name="theme-color" content="#2a1810">
+
+    <link rel="icon" type="image/png" href="imagens/icon_ifpr.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Reaproveita a base do site (variáveis, reset, .brand, .btn-*, footer) -->
+    <link rel="stylesheet" href="pagina_projeto2.css">
+    <link rel="stylesheet" href="historia.css">
+
+    <script>document.documentElement.className += ' js';</script>
+</head>
+
+<body class="historia">
+
+<a class="skip-link" href="#livro">Ir para o livro</a>
+
+<!-- A. CABEÇALHO HISTÓRICO -->
+<header class="arq-header">
+    <div class="arq-header-inner">
+        <a href="pagina_projeto2.html" class="brand">REVOLTA<span>1904</span></a>
+        <span class="arq-title">Arquivo Histórico</span>
+        <a href="pagina_projeto2.html#sobre-jogo" class="arq-back">← Voltar ao site</a>
+    </div>
+</header>
+
+<main id="conteudo">
+
+    <!-- B. APRESENTAÇÃO -->
+    <section class="arq-intro" aria-labelledby="titulo-intro">
+        <span class="arq-eyebrow">O LIVRO DA REVOLTA DA VACINA</span>
+        <h1 id="titulo-intro">Rio de Janeiro, 1904: uma cidade em transformação</h1>
+        <p>
+            Em novembro de 1904, a capital do Brasil viveu seis dias de protestos que entraram para a
+            história como a Revolta da Vacina. Para entendê-los, é preciso voltar um pouco no tempo:
+            às obras que mudaram o centro da cidade, às epidemias que assustavam os moradores e às
+            decisões que transformaram o dia a dia dos cariocas. Abra o livro e vire as páginas.
+        </p>
+    </section>
+
+    <!-- C. LIVRO DIGITAL INTERATIVO -->
+    <section class="mesa" aria-label="Livro digital interativo">
+
+        <div class="livro abrindo" id="livro" role="region" aria-roledescription="livro" aria-label="O Livro da Revolta da Vacina">
+
+            <div class="livro-barra">
+                <button type="button" class="barra-btn" id="btn-sumario" aria-expanded="false" aria-controls="painel-sumario">
+                    <span aria-hidden="true">☰</span> Sumário
+                </button>
+
+                <p class="livro-titulo" id="livro-titulo">Abertura</p>
+
+                <button type="button" class="barra-btn" id="btn-inicio" title="Voltar ao início da história">
+                    <span aria-hidden="true">↺</span> <span class="barra-btn-txt">Início</span>
+                </button>
+
+                <nav class="painel-sumario" id="painel-sumario" aria-label="Capítulos" hidden>
+                    <ol id="lista-sumario"></ol>
+                </nav>
+            </div>
+
+            <div class="livro-spread" id="livro-spread" tabindex="-1">
+                <div class="slot slot-esq" id="slot-esq" role="group" aria-label="Página esquerda"></div>
+                <div class="slot slot-dir" id="slot-dir" role="group" aria-label="Página direita"></div>
+                <div class="lombada" aria-hidden="true"></div>
+                <button type="button" class="dobra" id="dobra" tabindex="-1" aria-hidden="true"></button>
+            </div>
+
+            <div class="livro-controles">
+                <button type="button" class="ctrl ctrl-prev" id="btn-prev" aria-label="Página anterior">
+                    <span aria-hidden="true">←</span> <span class="ctrl-txt">Anterior</span>
+                </button>
+
+                <div class="progresso">
+                    <div class="progresso-trilho" id="progresso" role="progressbar" aria-label="Progresso da leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progresso-barra" id="progresso-barra"></div>
+                    </div>
+                    <p class="progresso-texto" id="progresso-texto">Página 1 de 1</p>
+                </div>
+
+                <button type="button" class="ctrl ctrl-next" id="btn-next" aria-label="Próxima página">
+                    <span class="ctrl-txt">Próxima</span> <span aria-hidden="true">→</span>
+                </button>
+            </div>
+
+            <p class="livro-dica">
+                Use as setas <kbd>←</kbd> <kbd>→</kbd> do teclado, as teclas <kbd>1</kbd> a <kbd>6</kbd> para ir aos capítulos,
+                ou deslize a página em telas de toque.
+            </p>
+
+            <p class="visually-hidden" id="anuncio" aria-live="polite" aria-atomic="true"></p>
+        </div>
+
+        <noscript>
+            <p class="sem-js">Este livro funciona melhor com JavaScript ativado. Abaixo, todo o conteúdo está disponível em leitura corrida.</p>
+        </noscript>
+    </section>
+
+    <!-- ===================================================================
+         CONTEÚDO DO LIVRO (fonte das páginas). Com JavaScript, cada .spread
+         vira um par de páginas (esquerda: visual / direita: narrativa).
+         Sem JavaScript, o conteúdo aparece em leitura corrida.
+    ==================================================================== -->
+    <div class="fonte" id="fonte">
+
+        <!-- ================= ABERTURA ================= -->
+        <section class="spread" data-cap="inicio" data-titulo="Abertura">
+
+            <article class="pagina esq pg-frontispicio">
+                <div class="frontispicio">
+                    <p class="fp-sobre">ARQUIVO HISTÓRICO</p>
+                    <svg class="fp-ilustra" viewBox="0 0 400 200" role="img" aria-label="Ilustração decorativa: silhueta de morros, casario e um bonde à beira da baía">
+                        <g fill="none" stroke="#6b4a2b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                            <path d="M60 170 L60 142 C88 124 108 66 138 42 C150 34 162 40 172 62 C192 102 212 142 222 170 Z" fill="#d9c59b" fill-opacity=".55"/>
+                            <path d="M232 170 C232 112 252 84 282 84 C312 84 332 112 332 170 Z" fill="#cdb687" fill-opacity=".7"/>
+                            <path d="M0 172 Q50 162 100 172 T200 172 T300 172 T400 172"/>
+                            <path d="M20 184 Q70 176 120 184 T220 184 T320 184 T400 184" stroke-opacity=".55"/>
+                            <rect x="12" y="150" width="22" height="22" fill="#e8d7b5"/>
+                            <rect x="38" y="142" width="18" height="30" fill="#e8d7b5"/>
+                            <rect x="338" y="148" width="20" height="24" fill="#e8d7b5"/>
+                            <rect x="362" y="140" width="24" height="32" fill="#e8d7b5"/>
+                            <!-- bonde -->
+                            <rect x="150" y="150" width="54" height="22" rx="3" fill="#8a4a35" fill-opacity=".8"/>
+                            <rect x="156" y="155" width="10" height="9" fill="#f4ead2"/>
+                            <rect x="170" y="155" width="10" height="9" fill="#f4ead2"/>
+                            <rect x="184" y="155" width="10" height="9" fill="#f4ead2"/>
+                            <path d="M177 150 L177 138 M168 138 L190 138"/>
+                            <circle cx="160" cy="174" r="3.2" fill="#6b4a2b"/>
+                            <circle cx="194" cy="174" r="3.2" fill="#6b4a2b"/>
+                        </g>
+                    </svg>
+                    <h2 class="fp-titulo">O Livro da<br>Revolta da Vacina</h2>
+                    <p class="fp-sub">Rio de Janeiro · 1904</p>
+                    <p class="orn" aria-hidden="true">❦</p>
+                    <p class="fp-nota">Guia de leitura do jogo <em>Revolta 1904</em><br>Projeto Integrador II · IFPR</p>
+                    <span class="selo">Ilustração original do projeto</span>
+                </div>
+            </article>
+
+            <article class="pagina dir pg-sumario">
+                <h2 class="pg-titulo">Sumário</h2>
+                <ol class="sumario">
+                    <li><button type="button" data-ir="cap1"><span class="sum-num">I</span><span class="sum-tit">Uma cidade em transformação</span><span class="sum-pg" data-pg-de="cap1"></span></button></li>
+                    <li><button type="button" data-ir="cap2"><span class="sum-num">II</span><span class="sum-tit">O medo das epidemias</span><span class="sum-pg" data-pg-de="cap2"></span></button></li>
+                    <li><button type="button" data-ir="cap3"><span class="sum-num">III</span><span class="sum-tit">A vacinação obrigatória</span><span class="sum-pg" data-pg-de="cap3"></span></button></li>
+                    <li><button type="button" data-ir="cap4"><span class="sum-num">IV</span><span class="sum-tit">A cidade se revolta</span><span class="sum-pg" data-pg-de="cap4"></span></button></li>
+                    <li><button type="button" data-ir="cap5"><span class="sum-num">V</span><span class="sum-tit">Repressão e consequências</span><span class="sum-pg" data-pg-de="cap5"></span></button></li>
+                    <li><button type="button" data-ir="cap6"><span class="sum-num">VI</span><span class="sum-tit">O que a história nos ensina?</span><span class="sum-pg" data-pg-de="cap6"></span></button></li>
+                    <li><button type="button" data-ir="fontes"><span class="sum-num">✦</span><span class="sum-tit">Fontes e referências</span><span class="sum-pg" data-pg-de="fontes"></span></button></li>
+                    <li><button type="button" data-ir="fim"><span class="sum-num">✦</span><span class="sum-tit">Encerramento</span><span class="sum-pg" data-pg-de="fim"></span></button></li>
+                </ol>
+                <p class="anotacao">Como ler: vire as páginas pelos botões, pelas setas do teclado ou deslizando o dedo. A página direita conta a história; a esquerda traz datas, fichas e quadros.</p>
+                <p class="pg-aviso"><strong>Atenção:</strong> material educativo, que complementa (e não substitui) livros, museus e arquivos. Algumas passagens foram resumidas; as fontes estão no final.</p>
+            </article>
+        </section>
+
+
+        <!-- ================= CAPÍTULO 1 ================= -->
+        <section class="spread" data-cap="cap1" data-titulo="Capítulo I — Uma cidade em transformação">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo I</p>
+                <h2 class="pg-titulo">Personagens da reforma</h2>
+
+                <aside class="ficha">
+                    <p class="ficha-tag">Ficha histórica</p>
+                    <h3>Francisco Pereira Passos</h3>
+                    <p class="ficha-dados">Engenheiro · prefeito do Distrito Federal (1902–1906)</p>
+                    <p>Seu nome ficou ligado à reforma urbana do centro do Rio, conhecida como <em>bota-abaixo</em>. Estudou em Paris, cidade que serviu de inspiração para a remodelação carioca.</p>
+                </aside>
+
+                <aside class="ficha">
+                    <p class="ficha-tag">Ficha histórica</p>
+                    <h3>Rodrigues Alves</h3>
+                    <p class="ficha-dados">Presidente da República (1902–1906)</p>
+                    <p>Seu governo combinou obras de remodelação do porto e do centro com uma política de saúde pública de grande alcance. Foi nesse governo que ocorreu a Revolta da Vacina.</p>
+                </aside>
+
+                <p class="anotacao">“Distrito Federal” era o nome oficial da cidade do Rio de Janeiro enquanto capital da República.</p>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">Uma capital que queria mudar</h2>
+                <p class="capitular">No começo do século XX, o Rio de Janeiro era a capital federal do Brasil e a principal porta de entrada do país para o comércio e para a imigração. Para as autoridades, a cidade de ruas estreitas e casarões antigos precisava ser modernizada e “saneada”.</p>
+                <p>Sob o presidente Rodrigues Alves e o prefeito Pereira Passos, o centro foi remodelado a exemplo de Paris. Foram abertas avenidas, como a Avenida Central (atual Rio Branco), o porto foi reformado e muitos imóveis do centro foram desapropriados e demolidos.</p>
+                <p>As obras mudaram a paisagem tão depressa que a população deu a elas um apelido: o <strong>“bota-abaixo”</strong>.</p>
+            </article>
+        </section>
+
+        <section class="spread" data-cap="cap1" data-titulo="Capítulo I — Uma cidade em transformação">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo I</p>
+                <h2 class="pg-titulo">Duas leituras da reforma</h2>
+
+                <table class="quadro">
+                    <caption class="visually-hidden">Diferentes pontos de vista sobre a reforma urbana</caption>
+                    <thead>
+                        <tr><th scope="col">Quem a defendia</th><th scope="col">Quem a criticava</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Modernizar a capital, melhorar a circulação e o comércio do porto e combater a insalubridade.</td>
+                            <td>O alto custo social: demolições e despejos de famílias pobres, sem soluções de moradia para elas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <details class="nota">
+                    <summary>Nota histórica: o que os historiadores discutem</summary>
+                    <p>Pesquisadores divergem sobre o sentido da reforma: alguns a veem como excludente e segregadora; outros apontam que ela também incluiu medidas para a população, como investimentos em escolas. Há ainda estudos que questionam a imagem de uma “cidade velha” toda tomada por cortiços, construída pela historiografia dos anos 1980.</p>
+                </details>
+
+                <p class="anotacao">Entender uma reforma exige ouvir quem ganhou e quem perdeu com ela.</p>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">Quem pagou a conta?</h2>
+                <p class="capitular">Os cortiços e as habitações coletivas do centro abrigavam grande parte da população pobre da cidade. Com as demolições, muitas famílias tiveram de procurar outro lugar para morar: umas foram para os subúrbios, outras para os morros próximos ao centro, como o da Providência, onde as ocupações cresceram.</p>
+                <p>A modernização, portanto, aconteceu em meio a desigualdades. A cidade ganhava avenidas e prédios novos, enquanto o problema da moradia popular continuava sem solução.</p>
+                <p>É nesse clima de mudanças bruscas e de insatisfação que a saúde pública entra em cena.</p>
+            </article>
+        </section>
+
+
+        <!-- ================= CAPÍTULO 2 ================= -->
+        <section class="spread" data-cap="cap2" data-titulo="Capítulo II — O medo das epidemias">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo II</p>
+                <h2 class="pg-titulo">Três doenças, uma cidade</h2>
+
+                <aside class="ficha">
+                    <p class="ficha-tag">Ficha histórica</p>
+                    <h3>Oswaldo Cruz</h3>
+                    <p class="ficha-dados">Médico sanitarista · 1872–1917</p>
+                    <p>Nomeado diretor-geral de Saúde Pública em 1903, tinha a missão de enfrentar a febre amarela, a peste bubônica e a varíola. Dirigiu também o instituto de pesquisa de Manguinhos, hoje Fiocruz.</p>
+                </aside>
+
+                <table class="quadro">
+                    <caption class="visually-hidden">Doenças e formas de combate</caption>
+                    <thead><tr><th scope="col">Doença</th><th scope="col">Como foi combatida</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Febre amarela</th><td>Combate ao mosquito transmissor, com guardas “mata-mosquitos”.</td></tr>
+                        <tr><th scope="row">Peste bubônica</th><td>Limpeza pública e combate aos ratos.</td></tr>
+                        <tr><th scope="row">Varíola</th><td>Vacinação em massa.</td></tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">O medo das epidemias</h2>
+                <p class="capitular">O Rio convivia com três doenças graves ao mesmo tempo: febre amarela, peste bubônica e varíola. Elas matavam moradores e preocupavam o governo, pois a capital era um porto importante, em contato constante com outros países.</p>
+                <p>A Diretoria-Geral de Saúde Pública, criada em 1897, ganhou força a partir de 1903, quando Oswaldo Cruz assumiu o comando. O objetivo era claro: reduzir as epidemias.</p>
+                <p>Em meados de 1904, a varíola avançava na cidade: um dos principais hospitais do Rio chegou a registrar cerca de <strong>1.800 internações</strong>.</p>
+            </article>
+        </section>
+
+        <section class="spread" data-cap="cap2" data-titulo="Capítulo II — O medo das epidemias">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo II</p>
+                <h2 class="pg-titulo">Objetivo e recepção</h2>
+
+                <table class="quadro">
+                    <caption class="visually-hidden">O que o governo pretendia e como a população reagiu</caption>
+                    <thead><tr><th scope="col">O que se buscava</th><th scope="col">O que se viu nas ruas</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td>Eliminar focos do mosquito e dos ratos, com vistorias nas casas.</td>
+                            <td>Guardas sanitários entravam nos lares, muitas vezes acompanhados de policiais.</td>
+                        </tr>
+                        <tr>
+                            <td>Reduzir a peste bubônica.</td>
+                            <td>As mortes pela doença caíram mais de 20 vezes entre 1903 e 1909.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="anotacao">A entrada de agentes nas casas reacendeu o debate sobre a inviolabilidade do domicílio, direito previsto na Constituição da época.</p>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">Saúde pública e poder</h2>
+                <p class="capitular">As ações sanitárias tinham base científica e produziram resultados importantes. Mas a forma como foram aplicadas era rígida: as vistorias entravam nas casas, as ordens vinham do alto e havia pouco diálogo com quem seria afetado.</p>
+                <p>Havia, portanto, dois lados da mesma moeda: um <strong>objetivo sanitário legítimo</strong> e um <strong>método autoritário</strong>, que gerava desconforto, desconfiança e conflitos.</p>
+                <p>Quando a vacina contra a varíola se tornou obrigatória, essa tensão que vinha crescendo explodiu.</p>
+            </article>
+        </section>
+
+
+        <!-- ================= CAPÍTULO 3 ================= -->
+        <section class="spread" data-cap="cap3" data-titulo="Capítulo III — A vacinação obrigatória">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo III</p>
+                <h2 class="pg-titulo">Linha do tempo da lei</h2>
+                <ol class="linha-tempo">
+                    <li><time>1811</time><p>D. João VI cria a Junta da Instituição Vacínica.</p></li>
+                    <li><time>1832</time><p>O Código de Posturas do Rio prevê a vacinação de crianças, com multa para quem descumprisse.</p></li>
+                    <li><time datetime="1904-06-29">29 jun 1904</time><p>O governo envia ao Senado o projeto da vacina obrigatória.</p></li>
+                    <li><time datetime="1904-07-20">20 jul 1904</time><p>O Senado aprova o projeto.</p></li>
+                    <li><time datetime="1904-10-31">31 out 1904</time><p>Aprovada na Câmara, a medida vira lei.</p></li>
+                    <li><time datetime="1904-11-09">9 nov 1904</time><p>Chega à imprensa a regulamentação, com regras que muitos consideraram autoritárias.</p></li>
+                </ol>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">A vacina contra a varíola</h2>
+                <p class="capitular">A vacina contra a varíola não era novidade: ela existia no Brasil desde o início do século XIX. Mesmo com ordens anteriores, a prática nunca se popularizou.</p>
+                <p>Em 1904, Oswaldo Cruz e o governo de Rodrigues Alves levaram ao Congresso um projeto para tornar a vacinação obrigatória em todo o território nacional. Houve forte oposição no Senado e na Câmara, e também de jornais e de grupos políticos.</p>
+                <p>A lei foi aprovada em 31 de outubro, mas foi o <strong>regulamento</strong>, divulgado poucos dias depois, que incendiou os ânimos: ele previa a entrada de agentes nas casas e exigia o atestado de vacinação para emprego, escola e casamento.</p>
+            </article>
+        </section>
+
+        <section class="spread" data-cap="cap3" data-titulo="Capítulo III — A vacinação obrigatória">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo III</p>
+                <h2 class="pg-titulo">Por que tanta desconfiança?</h2>
+                <ul class="motivos">
+                    <li><strong>O lar invadido.</strong> Agentes de saúde entrando nas casas ameaçavam a ideia de inviolabilidade do domicílio.</li>
+                    <li><strong>Pouca informação.</strong> O debate chegava ao povo sobretudo por jornais e boatos, e não por campanhas claras de esclarecimento.</li>
+                    <li><strong>Exigências no cotidiano.</strong> O atestado era cobrado para trabalhar, estudar e casar.</li>
+                    <li><strong>Vida já abalada.</strong> Moradores atingidos pelas demolições viam o Estado chegar sempre como ordem.</li>
+                    <li><strong>Disputas políticas.</strong> Opositores do governo e parte da imprensa atacaram a lei como despótica.</li>
+                </ul>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">Não foi só medo da ciência</h2>
+                <p class="capitular">Reduzir a revolta à ignorância do povo ou à rejeição da ciência é simplificar demais. Historiadores como Jaime Benchimol mostram que ali se encontraram forças de natureza diversa, que o nome “Revolta da Vacina” acabou reunindo sob um só rótulo.</p>
+                <p>Para muitos moradores, a lei chegava de cima, sem diálogo, com fiscalização dentro de casa e exigências que atingiam o trabalho, a escola e a família, numa cidade já transformada à força.</p>
+                <p>Para opositores políticos, ela era também uma oportunidade de atacar o governo. A vacina era, ao mesmo tempo, um assunto de saúde e um campo de disputa de poder.</p>
+            </article>
+        </section>
+
+
+        <!-- ================= CAPÍTULO 4 ================= -->
+        <section class="spread" data-cap="cap4" data-titulo="Capítulo IV — A cidade se revolta">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo IV</p>
+                <h2 class="pg-titulo">Novembro de 1904</h2>
+                <ol class="linha-tempo compacta">
+                    <li><time datetime="1904-11-05">5 nov</time><p>Fundada a Liga Contra a Vacina Obrigatória, sob a presidência do senador Lauro Sodré.</p></li>
+                    <li><time datetime="1904-11-10">10–11 nov</time><p>Reuniões no Largo de São Francisco, em sua maioria de estudantes. Há choques com a polícia e prisões.</p></li>
+                    <li><time datetime="1904-11-13">12–13 nov</time><p>Manifestações na Praça Tiradentes. No dia 13, o conflito se espalha pela cidade.</p></li>
+                    <li><time datetime="1904-11-14">14 nov</time><p>Protestos em novos bairros. Barricadas na Saúde.</p></li>
+                    <li><time datetime="1904-11-15">15 nov</time><p>Controlada a revolta militar; a popular continua.</p></li>
+                    <li><time datetime="1904-11-16">16 nov</time><p>Estado de sítio e fim da obrigatoriedade.</p></li>
+                </ol>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">As ruas do centro</h2>
+                <p class="capitular">Em 5 de novembro, a Liga Contra a Vacina Obrigatória foi fundada em um encontro no Centro das Classes Operárias, perto da Praça Tiradentes. Cinco dias depois, as primeiras reuniões de protesto reuniram sobretudo estudantes no Largo de São Francisco.</p>
+                <p>Houve confrontos com a polícia e prisões. O mesmo se repetiu nos dias seguintes e, em 13 de novembro, os conflitos se espalharam por várias regiões. Mais de vinte bondes e muitos lampiões da iluminação pública foram destruídos, e por isso a revolta também ficou conhecida como <strong>“Quebra-Lampiões”</strong>.</p>
+            </article>
+        </section>
+
+        <section class="spread" data-cap="cap4" data-titulo="Capítulo IV — A cidade se revolta">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo IV</p>
+                <h2 class="pg-titulo">Quem estava nas ruas?</h2>
+                <ul class="motivos grupos">
+                    <li><strong>Moradores e trabalhadores</strong> das áreas atingidas, especialmente na Saúde.</li>
+                    <li><strong>Estudantes</strong>, presentes nas primeiras reuniões.</li>
+                    <li><strong>Opositores do governo</strong>, como Lauro Sodré e deputados contrários à lei.</li>
+                    <li><strong>Militares descontentes</strong>, ligados à Escola Militar da Praia Vermelha.</li>
+                    <li><strong>Forças de segurança</strong>: polícia, Exército e Marinha.</li>
+                </ul>
+
+                <aside class="recorte">
+                    <p class="recorte-tag">Registro da imprensa (resumo)</p>
+                    <p>A <em>Gazeta de Notícias</em> de 14 de novembro de 1904 descreveu tiros e vaias, trânsito interrompido, comércio e teatros fechados, bondes incendiados e lampiões quebrados.</p>
+                    <p class="recorte-fonte">Paráfrase de trecho do jornal reproduzido em texto da Fiocruz (2005).</p>
+                </aside>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">“Porto Arthur” e o levante militar</h2>
+                <p class="capitular">No bairro da Saúde, os protestos duraram o dia inteiro de 14 de novembro e foram erguidas grandes barricadas, apelidadas de <strong>“Porto Arthur”</strong>, em alusão a uma batalha da guerra russo-japonesa, travada naquele mesmo ano. Horácio José da Silva, o Prata Preta, teve forte atuação ali.</p>
+                <p>Em paralelo à revolta popular, oficiais e alunos da Escola Militar tentaram um levante para depor o presidente. Na noite de 14 para 15, houve tiroteio em Botafogo e a tentativa fracassou; a Escola Militar foi ocupada pelo governo na manhã seguinte.</p>
+                <p class="anotacao">A revolta teve causas múltiplas: insatisfação popular, disputas políticas e resistência às medidas impostas.</p>
+            </article>
+        </section>
+
+
+        <!-- ================= CAPÍTULO 5 ================= -->
+        <section class="spread" data-cap="cap5" data-titulo="Capítulo V — Repressão e consequências">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo V</p>
+                <h2 class="pg-titulo">O balanço da revolta</h2>
+
+                <div class="numeros">
+                    <p class="numeros-aviso">Estimativas frequentemente citadas</p>
+                    <ul>
+                        <li><strong>~30</strong><span>mortos</span></li>
+                        <li><strong>~110</strong><span>feridos</span></li>
+                        <li><strong>461</strong><span>deportados para o Acre</span></li>
+                    </ul>
+                </div>
+
+                <details class="nota">
+                    <summary>Nota histórica: por que os números variam</summary>
+                    <p>Fontes diferentes apresentam valores distintos. O Atlas Histórico do Brasil (FGV) fala em “alguns mortos” e em centenas de presos, e lembra que a maior parte dos detidos não passou por processo formal. Materiais de divulgação citam os valores ao lado. Por isso, trate-os como ordens de grandeza.</p>
+                </details>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">A resposta do governo</h2>
+                <p class="capitular">Em 16 de novembro, o governo decretou estado de sítio e revogou a obrigatoriedade da vacinação naquele contexto. Sem a causa imediata e sob forte repressão, o movimento popular foi se desarticulando.</p>
+                <p>Centenas de pessoas foram presas e levadas à Ilha das Cobras. Muitas foram deportadas para o Norte do país, incluindo o Acre, e a maioria não passou por processos formais. Alunos da Escola Militar foram presos e expulsos.</p>
+                <p>A repressão mostrou outro lado da República: o Estado que queria sanear e modernizar a cidade também sabia usar a força contra quem protestava.</p>
+            </article>
+        </section>
+
+        <section class="spread" data-cap="cap5" data-titulo="Capítulo V — Repressão e consequências">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo V</p>
+                <h2 class="pg-titulo">Depois da revolta</h2>
+                <ol class="linha-tempo">
+                    <li><time datetime="1904-11-16">16 nov 1904</time><p>Estado de sítio e suspensão da obrigatoriedade.</p></li>
+                    <li><time>1908</time><p>O Rio é atingido pela mais violenta epidemia de varíola de sua história. Desta vez, a população procura a vacina em peso.</p></li>
+                    <li><time>1908</time><p>O Instituto Soroterápico Federal passa a se chamar Instituto Oswaldo Cruz.</p></li>
+                    <li><time datetime="1909-08-19">19 ago 1909</time><p>Oswaldo Cruz deixa a direção da Saúde Pública por motivo de saúde.</p></li>
+                </ol>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">O que ficou</h2>
+                <p class="capitular">A Revolta da Vacina não eliminou a importância da vacinação nem resolveu os problemas de saúde pública. A varíola continuou a ameaçar a cidade e, em 1908, uma grande epidemia levou muita gente a procurar a vacina.</p>
+                <p>A revolta também não resolveu os problemas que a alimentaram: a moradia popular, a desigualdade e a distância entre governo e população continuaram como desafios.</p>
+                <p>O episódio mostra que uma medida de saúde pode ser necessária e, ainda assim, fracassar em seu <em>método</em>, quando não considera como as pessoas vivem, o que sabem e o que sentem.</p>
+            </article>
+        </section>
+
+
+        <!-- ================= CAPÍTULO 6 ================= -->
+        <section class="spread" data-cap="cap6" data-titulo="Capítulo VI — O que a história nos ensina?">
+
+            <article class="pagina esq">
+                <p class="pg-cap">Capítulo VI</p>
+                <h2 class="pg-titulo">Perguntas para pensar</h2>
+                <ol class="perguntas">
+                    <li>Quais eram os objetivos sanitários das medidas e quais métodos geraram mais conflito?</li>
+                    <li>Como a informação chegava à população em 1904? O que poderia ter sido diferente?</li>
+                    <li>Por que as reformas urbanas e a vacina foram sentidas como partes de um mesmo processo?</li>
+                    <li>Como equilibrar o bem coletivo e os direitos individuais?</li>
+                </ol>
+                <p class="anotacao">Não há respostas prontas: a história serve para fazer boas perguntas.</p>
+            </article>
+
+            <article class="pagina dir">
+                <h2 class="pg-titulo">O que a história nos ensina?</h2>
+                <p class="capitular">O episódio de 1904 nos faz pensar em <strong>confiança nas instituições</strong>, em <strong>comunicação pública</strong>, em <strong>desigualdade</strong> e nos limites entre <strong>direitos individuais</strong> e coletivos.</p>
+                <p>Cada época tem seu contexto, por isso evitamos comparar 1904 diretamente com outras situações. Mas podemos aprender que boas políticas de saúde dependem de <strong>evidências</strong>, de <strong>transparência</strong>, de <strong>diálogo com a população</strong> e de <strong>respeito aos direitos humanos</strong>.</p>
+                <p>Proteger a saúde de todos e ouvir as pessoas não são objetivos opostos: um sustenta o outro.</p>
+            </article>
+        </section>
+
+
+        <!-- ================= FONTES ================= -->
+        <section class="spread" data-cap="fontes" data-titulo="Fontes e referências">
+
+            <article class="pagina esq pg-fontes">
+                <h2 class="pg-titulo">Fontes consultadas</h2>
+                <ul class="fontes-lista">
+                    <li>FGV CPDOC. <em>Atlas Histórico do Brasil: Revolta da Vacina</em>. Juliana Gagliardi e Celso Castro. <a href="https://atlas.fgv.br/verbetes/revolta-da-vacina" target="_blank" rel="noopener">atlas.fgv.br/verbetes/revolta-da-vacina</a></li>
+                    <li>FIOCRUZ. <em>A Revolta da Vacina</em> (2005), conforme citado por UFRGS. <a href="https://www.ufrgs.br/fce/a-revolta-da-vacina/" target="_blank" rel="noopener">ufrgs.br/fce/a-revolta-da-vacina</a></li>
+                    <li>KODAMA, Kaori. <em>A Revolta contra a vacina: a vulgarização científica na grande imprensa no ano de 1904</em>. Dissertação, Casa de Oswaldo Cruz/Fiocruz, 2018. <a href="https://www.arca.fiocruz.br/handle/icict/31112" target="_blank" rel="noopener">arca.fiocruz.br</a></li>
+                    <li>CASA DE OSWALDO CRUZ/FIOCRUZ. <em>A Revolta da Vacina</em> (documentário, dir. Eduardo Thielen). <a href="https://www.arca.fiocruz.br/handle/icict/18146" target="_blank" rel="noopener">arca.fiocruz.br</a></li>
+                    <li><em>Lares, Tribunais e Ruas: a inviolabilidade de domicílio e a Revolta da Vacina</em>. Revista CEAJU/UERJ. <a href="https://www.e-publicacoes.uerj.br/revistaceaju/article/download/16529/12416/55167" target="_blank" rel="noopener">e-publicacoes.uerj.br</a></li>
+                    <li>SILVA, Francisco Bento da. <em>De protestos e levantes: as revoltas da Vacina e da Chibata</em>. Dialnet. <a href="https://dialnet.unirioja.es/descarga/articulo/4791969.pdf" target="_blank" rel="noopener">dialnet.unirioja.es</a></li>
+                </ul>
+            </article>
+
+            <article class="pagina dir pg-fontes">
+                <h2 class="pg-titulo">Mais fontes</h2>
+                <ul class="fontes-lista">
+                    <li>COMCIÊNCIA/SciELO. Reportagem sobre a reforma Pereira Passos. <a href="https://comciencia.scielo.br/pdf/cci/n118/n118a03.pdf" target="_blank" rel="noopener">comciencia.scielo.br</a></li>
+                    <li>ANPUR. <em>As reformas urbanas do período de Pereira Passos no Rio de Janeiro e a historiografia da década de 1980</em>. <a href="https://anais.anpur.org.br/index.php/anaisenanpur/article/download/444/434" target="_blank" rel="noopener">anais.anpur.org.br</a></li>
+                    <li>Oswaldo Cruz: biografia. <em>Jornal Brasileiro de Patologia e Medicina Laboratorial</em>. <a href="https://www.scielo.br/j/jbpml/a/MrD9FbtrrPBQd6fMCkrV3Kj/?lang=pt" target="_blank" rel="noopener">scielo.br</a></li>
+                    <li>Agência Brasil/Fiocruz. Sobre Oswaldo Cruz e as três epidemias (reproduzido por Bem Paraná). <a href="https://www.bemparana.com.br/saude/jovem-sanitarista-oswaldo-cruz-enfrentou-tres-epidemias-simultaneas/amp/" target="_blank" rel="noopener">bemparana.com.br</a></li>
+                    <li>Estado de Minas (2020). Números oficiais citados sobre a revolta. <a href="https://www.em.com.br/app/noticia/nacional/2020/10/22/interna_nacional,1197003/desinformacao-ja-era-forte-na-revolta-da-vacina-de-1904.shtml" target="_blank" rel="noopener">em.com.br</a></li>
+                </ul>
+                <p class="pg-aviso"><strong>Obras de referência</strong> (citadas pelo Atlas/FGV): Nicolau Sevcenko, <em>A Revolta da Vacina</em>; Sidney Chalhoub, <em>Cidade Febril</em>; Jaime Benchimol, <em>Pereira Passos: um Haussmann tropical</em>; José Murilo de Carvalho, <em>Os Bestializados</em>.</p>
+                <p class="pg-aviso"><strong>Sobre as imagens:</strong> as ilustrações deste livro são desenhos originais do projeto, feitos em SVG/CSS. Não há fotografias de época; ao incluí-las, verifique a origem e os direitos de uso.</p>
+            </article>
+        </section>
+
+
+        <!-- ================= ENCERRAMENTO ================= -->
+        <section class="spread" data-cap="fim" data-titulo="Encerramento">
+
+            <article class="pagina esq">
+                <h2 class="pg-titulo">Quatro ideias para levar</h2>
+                <ul class="pilares">
+                    <li><span class="pilar-ico" aria-hidden="true">✚</span><strong>Saúde pública</strong><span>proteger a coletividade com base em evidências.</span></li>
+                    <li><span class="pilar-ico" aria-hidden="true">⚖</span><strong>Direitos individuais</strong><span>respeitar a casa, o corpo e a dignidade de cada pessoa.</span></li>
+                    <li><span class="pilar-ico" aria-hidden="true">✉</span><strong>Comunicação do governo</strong><span>explicar, informar e ser transparente.</span></li>
+                    <li><span class="pilar-ico" aria-hidden="true">☗</span><strong>Participação popular</strong><span>ouvir a população antes de decidir por ela.</span></li>
+                </ul>
+            </article>
+
+            <article class="pagina dir pg-fim">
+                <h2 class="pg-titulo">Fim da leitura</h2>
+                <p class="capitular">A Revolta da Vacina foi, ao mesmo tempo, um episódio de saúde pública, de política e de cidadania. Compreendê-la é perceber que proteger a saúde de todos e respeitar as pessoas precisam caminhar juntos, e que isso depende de informação clara, de diálogo e de confiança.</p>
+                <p>Agora que você conhece o contexto, está pronto para viver a história no jogo.</p>
+                <div class="fim-acoes">
+                    <button type="button" class="acao" data-ir="inicio">↺ Voltar ao início</button>
+                    <button type="button" class="acao" data-ir="sumario">☰ Rever capítulos</button>
+                    <a class="acao acao-destaque" href="pagina_projeto2.html#sobre-jogo">▶ Voltar ao jogo</a>
+                </div>
+            </article>
+        </section>
+
+    </div>
+    <!-- /fonte -->
+
+</main>
+
+<footer>
+    <div class="container">
+        <span>Projeto Integrador II - Revolta da Vacina</span>
+        <strong>IFPR</strong>
+    </div>
+</footer>
+
+<script src="historia.js"></script>
+</body>
+</html>

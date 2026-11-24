@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Revolta da Vacina | Projeto Integrador II</title>
+
+    <link rel="icon" type="image/png" href="imagens/icon_ifpr.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="pagina_projeto2.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+</head>
+
+<body>
+
+<header class="main-header">
+    
+
+    <div class="header-container">
+
+        <a href="#inicio" class="brand">
+            REVOLTA<span>1904</span>
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="#projeto">O Projeto</a>
+            <div class="nav-dropdown">
+                <a href="#sobre-jogo" class="dropdown-trigger">Sobre o Jogo <span class="dropdown-arrow">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="#roteiro">Roteiro</a>
+                    <a href="#personagens">Personagens</a>
+                    <a href="plataforma.html">Conheça a Plataforma</a>
+                </div>
+            </div>
+            <a href="#equipe">Desenvolvedores</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button
+                id="btn-recompensa"
+                class="btn-action hidden"
+                onclick="abrirModalRecompensa()">
+                🎁 Recompensa
+            </button>
+
+            <a
+                href="pagina_login/login.html"
+                id="btn-login"
+                class="btn-action">
+                Login
+            </a>
+
+            <button
+                id="btn-perfil"
+                class="btn-action hidden"
+                onclick="abrirModalPerfil()">
+                👤 Perfil
+            </button>
+
+            <div class="institucional-badge">
+
+                <span>Órgão institucional</span>
+
+                <img
+                    src="imagens/logo_ifpr.png"
+                    alt="Logo do IFPR"
+                    class="logo-ifpr">
+
+            </div>
+
+            <button
+                class="scroll-hamburger"
+                id="btn-scroll-toggle"
+                onclick="toggleScrollMenu()"
+                aria-label="Abrir menu">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+
+        <!-- MENU PERGAMINHO -->
+
+        <div
+            id="scroll-menu-wrapper"
+            class="scroll-menu-wrapper">
+
+            <div class="scroll-container">
+
+                <div class="scroll-roller"></div>
+
+                <div class="scroll-paper">
+
+                    <a href="#inicio" onclick="toggleScrollMenu()">
+                        Início
+                    </a>
+
+                    <a href="#projeto" onclick="toggleScrollMenu()">
+                        O projeto
+                    </a>
+
+                    <a href="#sobre-jogo" onclick="toggleScrollMenu()">
+                        Sobre o Jogo
+                    </a>
+
+                    <a href="#roteiro" onclick="toggleScrollMenu()">
+                        Roteiro
+                    </a>
+
+                    <a href="#personagens" onclick="toggleScrollMenu()">
+                        Personagens
+                    </a>
+
+                    <a href="#equipe" onclick="toggleScrollMenu()">
+                        Desenvolvedores
+                    </a>
+
+                </div>
+
+                <div class="scroll-roller"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+
+    <!-- HERO -->
+
+    <section id="inicio" class="hero-section">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content container">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    PROJETO INTEGRADOR II · IFPR
+                </span>
+
+                <h1>
+                    Uma história que você
+                    <br>
+                    <span>vai poder viver.</span>
+                </h1>
+
+                <p>
+                    Conheça nosso jogo 2D inspirado na Revolta da Vacina,
+                    um dos acontecimentos marcantes do Rio de Janeiro de 1904.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projeto" class="btn-primary">
+                        Conheça o projeto
+                        <span>→</span>
+                    </a>
+
+                    <a href="#roteiro" class="btn-secondary">
+                        Ver roteiro
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <span class="hero-card-label">
+                    RIO DE JANEIRO · 1904
+                </span>
+
+                <strong>
+                    Escolhas.
+                    <br>
+                    Consequências.
+                    <br>
+                    História.
+                </strong>
+
+                <p>
+                    Você estará no centro dos acontecimentos.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-bottom">
+
+            <span>
+                UMA EXPERIÊNCIA HISTÓRICA INTERATIVA
+            </span>
+
+            <span>
+                ↓ ROLE PARA CONHECER
+            </span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- O PROJETO -->
+
+    <section id="projeto" class="section section-light">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="eyebrow green">
+                    O PROJETO
+                </span>
+
+                <h2>
+                    Conheça a ideia por trás do jogo.
+                </h2>
+
+                <p>
+Nosso principal objetivo é mostrar que a tecnologia pode ser utilizada como uma ferramenta de aprendizagem. Por meio do jogo, buscamos tornar o estudo da Revolta da Vacina mais interessante, aproximando o conteúdo histórico da realidade dos estudantes e incentivando a aprendizagem de uma maneira diferente.
+                </p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+
+                <article class="feature-card feature-card-large">
+
+                    <span class="feature-number">
+                        01
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Por que escolhemos este jogo?
+                        </h3>
+
+                        <p>
+                            Escolhemos a Revolta da Vacina por ser um
+                            acontecimento importante da história do Brasil
+                            e por apresentar diferentes pontos de vista da
+                            sociedade durante o período.
+
+                            Transformar esse tema em um jogo permite
+                            apresentar a história de maneira mais interativa.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-number">
+                        02
+                    </span>
+
+                    <h3>
+                        Uma história em partes
+                    </h3>
+
+                    <p>
+                        A narrativa será apresentada por momentos,
+                        cutscenes e acontecimentos importantes da Revolta.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card dark-card">
+
+                    <span class="feature-number">
+                        03
+                    </span>
+
+                    <h3>
+                        Feito para navegadores
+                    </h3>
+
+                    <p>
+                        O jogo 2D será pensado para funcionar em navegadores,
+                        com possibilidade de adaptação para dispositivos
+                        móveis em uma etapa futura.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <!-- BOTÃO PARA ABRIR A SUBSEÇÃO PLATAFORMA -->
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="plataforma.html" class="btn-primary btn-plataforma">
+                    🏛️ Conheça a Plataforma
+                    <span>→</span>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SOBRE O JOGO -->
+
+    <section id="sobre-jogo" class="section section-sobre-jogo">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="eyebrow green">
+                    EXPERIÊNCIA INTERATIVA
+                </span>
+
+                <h2>
+                    Sobre o Jogo
+                </h2>
+
+                <p>
+                    Uma imersão educativa onde suas escolhas reescrevem as vivências do passado. Não conhece a história da Revolta da Vacina? Acesse o botão abaixo para conhecê-la.
+                </p>
+
+                <!-- BOTÃO TEMÁTICO: LIVRO DA REVOLTA DA VACINA -->
+                <div class="book-cta-wrap">
+                    <a href="historia.html" class="book-cta">
+                        <span class="book-cta-text">Conheça a História da Revolta</span>
+                        <span class="bk" aria-hidden="true">
+                            <span class="bk-back"></span>
+                            <span class="bk-page bk-p1"></span>
+                            <span class="bk-page bk-p2"></span>
+                            <span class="bk-page bk-p3"></span>
+                            <span class="bk-cover"></span>
+                        </span>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="sobre-jogo-grid">
+
+                <article class="sobre-card">
+                    <div class="sobre-card-icon">📖</div>
+                    <h3>Narrativa Histórica</h3>
+                    <p>
+                        <strong>Revolta 1904</strong> é um jogo educativo e narrativo inspirado na Revolta da Vacina, acontecimento ocorrido no Rio de Janeiro em 1904. O jogo permite que o jogador vivencie diferentes perspectivas sobre o conflito e acompanhe os acontecimentos históricos por meio de escolhas e decisões.
+                    </p>
+                </article>
+
+                <article class="sobre-card Highlight">
+                    <div class="sobre-card-icon">🎮</div>
+                    <h3>Aprendizado Interativo</h3>
+                    <p>
+                        A proposta é transformar um conteúdo histórico em uma experiência interativa, fazendo com que o jogador não apenas leia sobre a Revolta da Vacina, mas também participe ativamente da narrativa e de seus desfechos.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ROTEIRO -->
+
+    <section id="roteiro" class="section section-dark">
+
+        <div class="container">
+
+            <div class="section-heading heading-light">
+
+                <span class="eyebrow">
+                    ROTEIRO
+                </span>
+
+                <h2>
+                    Você não vai apenas assistir à história.
+                </h2>
+
+                <p>
+                    Você acompanhará os acontecimentos pelos olhos de um
+                    jovem morador da periferia do Rio de Janeiro.
+                </p>
+
+            </div>
+
+
+            <div class="story-layout">
+
+
+                <div class="story-intro">
+
+                    <span class="story-label">
+                        A JORNADA
+                    </span>
+
+                    <div class="story-big-number">
+                        1904
+                    </div>
+
+                    <p>
+                        Uma cidade em transformação.
+                        Uma população insatisfeita.
+                        Um personagem no meio de tudo isso.
+                    </p>
+
+                </div>
+
+
+                <div class="story-steps">
+
+
+                    <article class="story-step">
+
+                        <span>
+                            01
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                O começo
+                            </h3>
+
+                            <p>
+A narrativa se passa no Rio de Janeiro de 1904, em meio às profundas transformações urbanas da capital federal. Através dos olhos do protagonista, o jogador vivencia de perto o impacto do desmonte dos cortiços, as reformas da prefeitura de Pereira Passos e a tensão social gerada pelas rigorosas medidas de saúde pública impostas pelo governo Rodrigues Alves e pela Brigada Sanitária de Oswaldo Cruz.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="story-step">
+
+                        <span>
+                            02
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                As escolhas
+                            </h3>
+
+                            <p>
+Ao longo da jornada, o jogador é confrontado com dilemas morais e escolhas estratégicas, equilibrando valores como Honra e Mérito. As decisões tomadas moldam o curso dos acontecimentos durante a eclosão da Revolta da Vacina, permitindo vivenciar diferentes perspectivas e desfechos do conflito: desde as barricadas populares lideradas por revoltosos no bairro da Saúde até a busca desesperada por sobrevivência em meio ao Estado de Sítio.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="story-step">
+
+                        <span>
+                            03
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                As consequências
+                            </h3>
+
+                            <p>
+O jogador precisará decidir como agir diante de uma sociedade profundamente dividida entre as imposições autoritárias do governo e a revolta desesperada da população. Suas escolhas determinam não apenas o acúmulo de Honra ou Mérito, mas também o destino direto de sua família, dos moradores dos cortiços e de sua própria sobrevivência.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PERSONAGENS -->
+
+    <section id="personagens" class="section section-light">
+
+        <div class="container">
+
+            <div class="section-heading split-heading">
+
+                <div>
+
+                    <span class="eyebrow green">
+                        PERSONAGENS
+                    </span>
+
+                    <h2>
+                        Figuras que fazem parte dessa história.
+                    </h2>
+
+                </div>
+
+                <p>
+                    Conheça as figuras históricas e os personagens
+                    que dão vida à narrativa do projeto.
+                </p>
+
+            </div>
+
+
+            <div class="character-grid">
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>01 · PERSONAGEM HISTÓRICO</span>
+                            <h3>Oswaldo Cruz</h3>
+                            <p>Médico e sanitarista que liderou ações de saúde pública no Rio de Janeiro e defendeu a vacinação contra a varíola.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Médico e sanitarista</span>
+                            <img src="Personagens/Oswaldo Cruz em Pixel Art.png" alt="Oswaldo Cruz em pixel art" loading="lazy">
+                            <h3>Oswaldo Cruz</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>02 · PERSONAGEM HISTÓRICO</span>
+                            <h3>Pereira Passos</h3>
+                            <p>Prefeito do Rio de Janeiro durante as reformas urbanas de 1902 a 1906, período de abertura de avenidas e demolições no centro.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Prefeito do Rio de Janeiro</span>
+                            <img src="Personagens/Pereira Passos em Pixel Art.png" alt="Pereira Passos em pixel art" loading="lazy">
+                            <h3>Pereira Passos</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>03 · PERSONAGEM HISTÓRICO</span>
+                            <h3>Rodrigues Alves</h3>
+                            <p>Presidente do Brasil entre 1902 e 1906. Seu governo promoveu a reforma urbana e medidas de saúde pública na capital federal.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Presidente do Brasil</span>
+                            <img src="Personagens/Rodrigues Alves em Pixel Art.png" alt="Rodrigues Alves em pixel art" loading="lazy">
+                            <h3>Rodrigues Alves</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>04 · PERSONAGEM DA NARRATIVA</span>
+                            <h3>Agente Sanitário</h3>
+                            <p>Representa os trabalhadores da saúde que percorriam a cidade durante as campanhas de combate às epidemias.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Trabalhador da saúde pública</span>
+                            <img src="Personagens/Agente Sanitário em Pixel Art.png" alt="Agente sanitário em pixel art" loading="lazy">
+                            <h3>Agente Sanitário</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>05 · PERSONAGEM DA NARRATIVA</span>
+                            <h3>Dona Amélia</h3>
+                            <p>Moradora do Rio de Janeiro que ajuda a mostrar como as mudanças na cidade afetaram o cotidiano das famílias.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Moradora do Rio de Janeiro</span>
+                            <img src="Personagens/Dona Amélia em Pixel Art.png" alt="Dona Amélia em pixel art" loading="lazy">
+                            <h3>Dona Amélia</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>06 · PERSONAGEM DA NARRATIVA</span>
+                            <h3>Maria da Conceição</h3>
+                            <p>Personagem que representa as mulheres e famílias trabalhadoras diante das transformações sociais daquele período.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Moradora do Rio de Janeiro</span>
+                            <img src="Personagens/Maria da Conceição em Pixel Art.png" alt="Maria da Conceição em pixel art" loading="lazy">
+                            <h3>Maria da Conceição</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>07 · PERSONAGEM DA NARRATIVA</span>
+                            <h3>Mercador</h3>
+                            <p>Comerciante das ruas do Rio, personagem que apresenta o movimento e o trabalho no centro da cidade.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Comerciante</span>
+                            <img src="Personagens/Mercador Pixelado de Chapéu Castanho.png" alt="Mercador de chapéu castanho em pixel art" loading="lazy">
+                            <h3>Mercador</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>08 · PERSONAGEM DA NARRATIVA</span>
+                            <h3>Nino, o Mensageiro</h3>
+                            <p>Jovem mensageiro que circula pela cidade e acompanha de perto os acontecimentos da narrativa.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Mensageiro</span>
+                            <img src="Personagens/Retrato Pixel Art de Nino, o Mensageiro.png" alt="Nino, o mensageiro, em pixel art" loading="lazy">
+                            <h3>Nino, o Mensageiro</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="character-card">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <span>09 · PERSONAGEM DA NARRATIVA</span>
+                            <h3>Vicente</h3>
+                            <p>Trabalhador cuja história ajuda a retratar a rotina e as dificuldades da população carioca no início do século XX.</p>
+                            <button class="character-flip-button" type="button" data-character-flip aria-pressed="false">
+                                Conhecer personagem <b aria-hidden="true">→</b>
+                            </button>
+                        </div>
+                        <div class="character-card-back" aria-hidden="true" inert>
+                            <span class="character-role">Trabalhador</span>
+                            <img src="Personagens/Vicente, Sprite Retrô de Trabalhador.png" alt="Vicente, trabalhador em pixel art" loading="lazy">
+                            <h3>Vicente</h3>
+                            <button class="character-flip-button character-back-button" type="button" data-character-flip aria-pressed="false">Voltar ao texto</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- LIMITAÇÕES -->
+
+    <section class="section limitation-section">
+
+        <div class="container limitation-box">
+
+            <div>
+
+                <span class="eyebrow green">
+                    LIMITAÇÕES DO PROJETO
+                </span>
+
+                <h2>
+                    Todo projeto começa com uma primeira versão.
+                </h2>
+
+            </div>
+
+            <p>
+ Durante o desenvolvimento, tivemos limitações relacionadas principalmente ao tempo, recursos disponíveis e complexidade do projeto. Também foi necessário adaptar acontecimentos históricos para uma narrativa interativa. Por isso, algumas situações foram simplificadas para se encaixarem na estrutura do jogo. O jogo tem como objetivo complementar o aprendizado, e não substituir pesquisas, livros ou outras fontes históricas. A intenção é utilizar a tecnologia para despertar o interesse pelo tema e facilitar sua compreensão.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- DESENVOLVEDORES -->
+
+    <section id="equipe" class="section section-dark team-section">
+
+        <div class="container">
+
+            <div class="section-heading heading-light center-heading">
+
+                <span class="eyebrow">
+                    DESENVOLVEDORES
+                </span>
+
+                <h2>
+                         Projeto em equipe
+                </h2>
+
+                <p>
+                    Projeto Integrador II — Instituto Federal do Paraná.
+                </p>
+
+            </div>
+
+
+            <div class="team-list">
+
+                <div>
+
+                    <strong>
+                        Marlon Matias Drescher
+                    </strong>
+
+                    <span>
+                        Desenvolvimento Web
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Kaiky Gabriel Andre Lopes
+                    </strong>
+
+                    <span>
+                        Desenvolvimento Web, História, Design.
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Flávia Faria de Oliveira
+                    </strong>
+
+                    <span>
+                        História, Complementação de Fases, Fontes Históricas.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CHAMADA FINAL -->
+
+    <section class="final-cta">
+
+        <div class="container">
+
+            <span class="eyebrow">
+                REVOLTA DA VACINA · 1904
+            </span>
+
+            <h2>
+                Uma história do passado.
+                <br>
+                Uma experiência para viver.
+            </h2>
+
+            <a href="#inicio" class="btn-primary">
+                Voltar ao início
+                <span>↑</span>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- MODAL DA PLATAFORMA (SUBSEÇÃO OCULTA) -->
+
+<div id="modal-plataforma" class="modal-overlay">
+
+    <div class="modal-card plataforma-card">
+
+        <button
+            class="modal-close syringe-cross"
+            onclick="fecharModalPlataforma()"
+            aria-label="Fechar modal">
+            <svg viewBox="0 0 100 100" class="syringe-icon">
+                <!-- Seringa 1 (Diagonal para Direita) -->
+                <g transform="rotate(45, 50, 50)">
+                    <rect x="46" y="20" width="8" height="45" rx="2" fill="currentColor" />
+                    <rect x="42" y="15" width="16" height="5" rx="1" fill="currentColor" />
+                    <line x1="50" y1="65" x2="50" y2="85" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <line x1="40" y1="10" x2="60" y2="10" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <!-- Seringa 2 (Diagonal para Esquerda) -->
+                <g transform="rotate(-45, 50, 50)">
+                    <rect x="46" y="20" width="8" height="45" rx="2" fill="currentColor" />
+                    <rect x="42" y="15" width="16" height="5" rx="1" fill="currentColor" />
+                    <line x1="50" y1="65" x2="50" y2="85" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <line x1="40" y1="10" x2="60" y2="10" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </g>
+            </svg>
+        </button>
+
+        <span class="eyebrow green">SUBSEÇÃO ESPECIAL</span>
+        <h2>A Plataforma</h2>
+
+        <div class="plataforma-content">
+
+            <p>
+                A plataforma foi desenvolvida para apresentar o jogo de forma simples e organizada. Na tela inicial, o jogador encontra opções como <strong>Jogar</strong>, <strong>Continuar</strong>, <strong>Personagens</strong>, <strong>Conquistas</strong> e <strong>Configurações</strong>.
+            </p>
+
+            <div class="plataforma-highlight-box">
+                <p>
+                    O visual foi pensado para combinar com o período histórico retratado, utilizando elementos inspirados no Rio de Janeiro do início do século XX. A ambientação ajuda a criar uma experiência mais próxima do contexto histórico do jogo.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL DE PERFIL COM SELEÇÃO DE ÍCONE -->
+<div id="modal-perfil" class="modal-overlay">
+    <div class="modal-card perfil-card-wrapper" style="padding: 0;">
+        <button class="modal-close" onclick="fecharModalPerfil()" style="color: #fff; z-index: 10;">&times;</button>
+        
+        <div class="perfil-header-banner">
+            <div class="perfil-avatar" id="user-display-avatar">👤</div>
+            <h2 id="user-display-name">Carregando...</h2>
+            <span class="perfil-badge-nivel" id="user-display-title">Cidadão do Rio</span>
+        </div>
+
+        <div class="perfil-body">
+            <div class="perfil-stats-grid">
+                <div class="stat-card">
+                    <span>Moedas da Revolta</span>
+                    <strong id="user-coins-display">0 🪙</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Nível de Honra</span>
+                    <strong id="user-level-display">Nível 1</strong>
+                </div>
+            </div>
+
+            <div class="perfil-info">
+                <div class="input-group">
+                    <label for="edit-username">Nome de Usuário:</label>
+                    <input type="text" id="edit-username">
+                </div>
+
+                <!-- SELETOR DE ÍCONES DE PERFIL -->
+                <div class="avatar-selection-container">
+                    <label>Escolha seu Ícone:</label>
+                    <div class="avatar-grid">
+                        <div class="avatar-option" onclick="selecionarAvatar('👤', this)">👤</div>
+                        <div class="avatar-option" onclick="selecionarAvatar('🎩', this)">🎩</div>
+                        <div class="avatar-option" onclick="selecionarAvatar('📜', this)">📜</div>
+                        <div class="avatar-option" onclick="selecionarAvatar('🩺', this)">🩺</div>
+                        <div class="avatar-option" onclick="selecionarAvatar('💂‍♂️', this)">💂‍♂️</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 20px;">
+                <button class="btn-save" onclick="salvarPerfil()">Salvar Alterações</button>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE RECOMPENSA DIÁRIA REDESENHADO -->
+<div id="modal-recompensa" class="modal-overlay">
+    <div class="modal-card reward-card">
+        <button class="modal-close" onclick="fecharModalRecompensa()">&times;</button>
+
+        <h2 id="reward-title">Recompensa Diária</h2>
+        <p id="reward-subtitle">Toque no baú histórico para resgatar suas moedas!</p>
+
+        <div class="reward-chest-container">
+            <div class="chest-wrapper" id="gift-box" onclick="abrirPresente()">
+                <div class="reward-glow"></div>
+                <div class="chest-icon">🧰</div>
+            </div>
+
+            <div id="reward-result" class="reward-result hidden">
+                <div class="reward-coins-badge">
+                    ✨ +50 Moedas Obteve!
+                </div>
+                <p style="margin-top: 15px; font-size: 0.85rem; color: var(--muted);">
+                    Suas moedas foram sincronizadas com seu perfil. Volte amanhã!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <span>
+            Projeto Integrador II - Revolta da Vacina
+        </span>
+        <strong>
+            IFPR
+        </strong>
+    </div>
+</footer>
+
+<script>
+let avatarSelecionado = '👤';
+
+document.getElementById('personagens').addEventListener('click', event => {
+    const button = event.target.closest('[data-character-flip]');
+    if (!button) return;
+
+    const card = button.closest('.character-card');
+    const isFlipped = card.classList.toggle('is-flipped');
+    const front = card.querySelector('.character-card-front');
+    const back = card.querySelector('.character-card-back');
+
+    front.setAttribute('aria-hidden', String(isFlipped));
+    front.inert = isFlipped;
+    back.setAttribute('aria-hidden', String(!isFlipped));
+    back.inert = !isFlipped;
+
+    card.querySelectorAll('[data-character-flip]').forEach(flipButton => {
+        flipButton.setAttribute('aria-pressed', String(isFlipped));
+    });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    checkUserLogin();
+});
+
+async function checkUserLogin() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    const isLoggedIn = Boolean(session) || localStorage.getItem('isLoggedIn') === 'true';
+
+    const btnLogin = document.getElementById('btn-login');
+    const btnPerfil = document.getElementById('btn-perfil');
+    const btnRecompensa = document.getElementById('btn-recompensa');
+
+    if (isLoggedIn) {
+        if (btnLogin) btnLogin.classList.add('hidden');
+        if (btnPerfil) btnPerfil.classList.remove('hidden');
+        if (btnRecompensa) btnRecompensa.classList.remove('hidden');
+
+        if (session?.user) {
+            localStorage.setItem('user_id', session.user.id);
+            const { data: perfil } = await supabaseClient
+                .from('perfis')
+                .select('*')
+                .eq('id', session.user.id)
+                .single();
+
+            if (perfil) {
+                localStorage.setItem('user_name', perfil.nome);
+                localStorage.setItem('user_coins', perfil.moedas);
+                localStorage.setItem('user_avatar', perfil.avatar || '👤');
+            }
+        }
+    } else {
+        if (btnLogin) btnLogin.classList.remove('hidden');
+        if (btnPerfil) btnPerfil.classList.add('hidden');
+        if (btnRecompensa) btnRecompensa.classList.add('hidden');
+    }
+}
+
+function abrirModalPerfil() {
+    const nome = localStorage.getItem('user_name') || 'Rebelde1904';
+    const titulo = localStorage.getItem('user_title') || 'Cidadão do Rio';
+    const moedas = localStorage.getItem('user_coins') || '100';
+    avatarSelecionado = localStorage.getItem('user_avatar') || '👤';
+
+    document.getElementById('edit-username').value = nome;
+    document.getElementById('user-display-name').innerText = nome;
+    document.getElementById('user-display-title').innerText = titulo;
+    document.getElementById('user-coins-display').innerText = `${moedas} 🪙`;
+    document.getElementById('user-display-avatar').innerText = avatarSelecionado;
+
+    const opcoes = document.querySelectorAll('.avatar-option');
+    opcoes.forEach(opt => {
+        if (opt.innerText === avatarSelecionado) {
+            opt.classList.add('selected');
+        } else {
+            opt.classList.remove('selected');
+        }
+    });
+
+    document.getElementById('modal-perfil').classList.add('active');
+}
+
+function selecionarAvatar(emoji, elemento) {
+    avatarSelecionado = emoji;
+    document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected'));
+    elemento.classList.add('selected');
+    document.getElementById('user-display-avatar').innerText = emoji;
+}
+
+function fecharModalPerfil() {
+    document.getElementById('modal-perfil').classList.remove('active');
+}
+
+async function salvarPerfil() {
+    const newName = document.getElementById('edit-username').value.trim();
+    const userId = localStorage.getItem('user_id');
+
+    if (newName) {
+        localStorage.setItem('user_name', newName);
+    }
+    localStorage.setItem('user_avatar', avatarSelecionado);
+
+    if (userId) {
+        await supabaseClient
+            .from('perfis')
+            .update({ nome: newName, avatar: avatarSelecionado })
+            .eq('id', userId);
+    }
+
+    fecharModalPerfil();
+    mostrarNotificacaoSucesso('Perfil atualizado com sucesso!');
+    abrirModalPerfil();
+}
+
+function abrirModalRecompensa() {
+    const box = document.getElementById('gift-box');
+    box.classList.remove('opened');
+    document.getElementById('reward-result').classList.add('hidden');
+    document.getElementById('reward-subtitle').style.display = 'block';
+    document.getElementById('modal-recompensa').classList.add('active');
+}
+
+function fecharModalRecompensa() {
+    document.getElementById('modal-recompensa').classList.remove('active');
+}
+
+async function abrirPresente() {
+    const giftBox = document.getElementById('gift-box');
+    if (giftBox.classList.contains('opened')) return;
+
+    giftBox.classList.add('opened');
+
+    setTimeout(async () => {
+        let currentCoins = parseInt(localStorage.getItem('user_coins') || '100');
+        currentCoins += 50;
+        localStorage.setItem('user_coins', currentCoins.toString());
+
+        const userId = localStorage.getItem('user_id');
+        if (userId) {
+            await supabaseClient
+                .from('perfis')
+                .update({ moedas: currentCoins })
+                .eq('id', userId);
+        }
+
+        document.getElementById('reward-subtitle').style.display = 'none';
+        document.getElementById('reward-result').classList.remove('hidden');
+    }, 500);
+}
+
+async function logout() {
+    await supabaseClient.auth.signOut();
+    localStorage.clear();
+    fecharModalPerfil();
+    checkUserLogin();
+}
+
+function mostrarNotificacaoSucesso(mensagem) {
+    const toastExistente = document.getElementById('custom-toast');
+    if (toastExistente) toastExistente.remove();
+
+    const toast = document.createElement('div');
+    toast.id = 'custom-toast';
+    toast.className = 'custom-toast';
+    toast.innerHTML = `<span class="toast-icon">✨</span><span class="toast-text">${mensagem}</span>`;
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
